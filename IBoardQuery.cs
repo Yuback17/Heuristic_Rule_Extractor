@@ -9,8 +9,6 @@ using Chess.GameLogic;  //remove for external developers
 namespace Chess.Contracts
 {
 
-    /*
-      //-----------------STUBS to include for external developers-------------
      public static class BitBoards
       {
           public const ulong FileA = 0x0101010101010101UL;
@@ -130,8 +128,6 @@ namespace Chess.Contracts
         CandidatePassed = 1 << 4
     }
 
-    //-----------------END of STUBS to include for external developers-------------
-    */
 
 
 
