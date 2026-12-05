@@ -1,2 +1,5 @@
 This folder contains a collection of non-source-code files (data files) related to the project 
-"Destilación del Conocimiento Latente de Ajedrez en LLM’s: Síntesis Inductiva de Heurísticas Posicionales usando Prompting Estructurado"
+"Destilación del Conocimiento Latente de Ajedrez en LLM’s: Síntesis Inductiva de Heurísticas Posicionales usando Prompting Estructurado":
+
+* rules_unified.json contains the conventions and the list of rule objects.
+* Prompt_Example.txt is literally one of the prompts sent to the extraction LLM for the "Main extraction" (where all the rules are converted to C# code)
