@@ -3,8 +3,6 @@ using System;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Chess.GameLogic;  //remove for external developers
-
 
 namespace Chess.Contracts
 {
@@ -87,7 +85,6 @@ namespace Chess.Contracts
           BlackKing = 1 << 2, // 4
           BlackQueen = 1 << 3,  // 8
 
-
           White = WhiteKing | WhiteQueen, // 0011
           Black = BlackKing | BlackQueen, // 1100
           All = White | Black           // 1111
@@ -95,11 +92,8 @@ namespace Chess.Contracts
 
 
 
-
-
       public struct PieceData
       {
-
           public ulong attBitboard; //Attack Bitboard for this piece. The origin square is not included, blockers are included.
           public short Value;    //Base Value in centipawns
           public sbyte Square;   //square (0..63) this piece occupies
@@ -108,7 +102,6 @@ namespace Chess.Contracts
           public bool isPawn;    //is this piece a pawn?
           public bool isBlack;   //is this piece of Black color? (true: yes) 
           public byte mobility;  //count of squares available (pseudo-legal)
-
       }
 
       public struct ColorBitBoardMaps
@@ -127,8 +120,6 @@ namespace Chess.Contracts
         Backward = 1 << 3,
         CandidatePassed = 1 << 4
     }
-
-
 
 
 
@@ -361,17 +352,12 @@ namespace Chess.Contracts
         // Pawn structure
         // ============================================================
 
-
-
-
         /// <summary>
         /// Returns the Status of the Pawn at square, according to PawnStatusFlags definition.
         /// Merges several functions into one to avoid overlaps in computations. If more than one
         /// single status functions is required, using this combined status function is preferred
         /// </summary>
         PawnStatusFlags GetPawnStatus(int square);
-
-
 
         /// <summary>
         /// True if the pawn on this square has no opposing pawns able to block or
@@ -425,7 +411,6 @@ namespace Chess.Contracts
         /// Replaces two PawnsOnFile calls.
         /// </summary>
 
-
         FileState FileOpenness(int file);
 
         /// <summary>
@@ -440,7 +425,6 @@ namespace Chess.Contracts
         /// </summary>
 
         ReadOnlySpan<ulong> GetPawnChains(bool isBlack);
-
 
         /// <summary>
         /// ulong representing the contiguous chain of friendly pawns that includes the pawn on this square, if any.
@@ -479,7 +463,6 @@ namespace Chess.Contracts
         /// Number of pawn pairs of opposite colors that block each other head-on (facing pawns on adjacent ranks of the same file), for the whole board.
         /// </summary>
         int LockedPawnPairs();
-
 
         // ============================================================
         // King safety
@@ -645,7 +628,6 @@ namespace Chess.Contracts
         /// Return true if the king of the color to move NEXT is in check
         /// </summary>
         bool InCheck { get; }
-
 
     }
 }
