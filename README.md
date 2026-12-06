@@ -10,5 +10,12 @@ Folder Structure:
     * Prompt Examples
  
 - src. Contains:
+  - Python Scripts
+    - Extraction
+      * python scripts used in the Extraction Process
+    - Statistics
+      * python scripts and jupyter notebooks used to
+         - convert dump files into parquet, csv or load them into dataframes
+         - Run Statistical Analysis on the loaded data
     * Source Files for Functions
     * IBoardQuery interface
