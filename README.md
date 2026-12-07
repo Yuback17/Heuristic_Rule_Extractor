@@ -1,8 +1,9 @@
 # Heuristic_Rule_Extractor
 Repository for source code and dataFiles that support the TFM titled: 
 
-**"Destilación del Conocimiento Latente de Ajedrez en LLM’s: Síntesis Inductiva de Heurísticas Posicionales usando Prompting Estructurado"
-(Author: Francesc Poveda Ubach)**
+###"Destilación del Conocimiento Latente de Ajedrez en LLM’s: Síntesis Inductiva de Heurísticas Posicionales usando Prompting Estructurado"
+**(Author: Francesc Poveda Ubach)**
+
 Folder Structure:
 
 - data. Contains:
