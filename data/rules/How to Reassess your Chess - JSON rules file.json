@@ -1,0 +1,1110 @@
+{
+  "title": "Positional and strategic rules extracted from How to Reassess Your Chess",
+  "source_file": "FullBook.txt",
+  "methodology": "Rules were identified from the uploaded book text, deduplicated, and paraphrased into concise, actionable statements. They are not quotations.",
+  "scope_note": "This is a structured study aid, not a reproduction of the book. Rule boundaries and wording are editorial interpretations, and the list is not guaranteed to capture every nuance or example.",
+  "schema": {
+    "id": "stable rule identifier",
+    "category": "primary chess theme",
+    "type": "rule classification",
+    "rule": "short actionable statement",
+    "description": "plain-language explanation",
+    "conditions": "situations in which the rule is especially applicable",
+    "exceptions": "important qualifications or counterexamples",
+    "source_sections": "book sections associated with the rule"
+  },
+  "rule_count": 84,
+  "rules": [
+    {
+      "id": "R001",
+      "category": "Planning",
+      "type": "planning rule",
+      "rule": "Identify the position’s imbalances before choosing a plan.",
+      "description": "Compare the enduring differences between the two sides, such as minor-piece quality, pawn structure, space, material, files, weak squares, development, initiative, and king safety.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part One / The Concept of Imbalances",
+        "Planning — Creating Your Own Future"
+      ]
+    },
+    {
+      "id": "R002",
+      "category": "Planning",
+      "type": "planning rule",
+      "rule": "Base the plan on the most important imbalance.",
+      "description": "Do not treat every feature as equally urgent. Let the imbalance with the greatest practical impact guide the plan.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part One / The Concept of Imbalances",
+        "Planning — Creating Your Own Future"
+      ]
+    },
+    {
+      "id": "R003",
+      "category": "Planning",
+      "type": "planning rule",
+      "rule": "Use favorable imbalances and reduce unfavorable ones.",
+      "description": "A useful plan increases the value of your advantages while correcting, exchanging, or containing your disadvantages.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part One / The Concept of Imbalances",
+        "Planning — Creating Your Own Future"
+      ]
+    },
+    {
+      "id": "R004",
+      "category": "Planning",
+      "type": "planning rule",
+      "rule": "Imagine the position you want before selecting moves.",
+      "description": "Form an ideal arrangement of pieces and pawns, then look for a sequence that approaches it.",
+      "conditions": [
+        "There is no forcing tactical emergency."
+      ],
+      "exceptions": [],
+      "source_sections": [
+        "Part One / The Concept of Imbalances",
+        "Planning — Creating Your Own Future"
+      ]
+    },
+    {
+      "id": "R005",
+      "category": "Planning",
+      "type": "heuristic",
+      "rule": "Let the position dictate the plan.",
+      "description": "Plans should come from the board’s concrete features, not from personal preference or a memorized slogan.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part One / The Concept of Imbalances",
+        "Planning — Creating Your Own Future"
+      ]
+    },
+    {
+      "id": "R006",
+      "category": "Planning",
+      "type": "heuristic",
+      "rule": "Reassess after every meaningful change.",
+      "description": "A pawn move, exchange, break, or tactical sequence can alter which imbalance matters most.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part One / The Concept of Imbalances",
+        "Planning — Creating Your Own Future"
+      ]
+    },
+    {
+      "id": "R007",
+      "category": "Planning",
+      "type": "heuristic",
+      "rule": "Do not start an attack without a positional or tactical justification.",
+      "description": "An attack should grow out of superior forces, king exposure, space, initiative, or another concrete advantage.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part One / The Concept of Imbalances",
+        "Planning — Creating Your Own Future"
+      ]
+    },
+    {
+      "id": "R008",
+      "category": "Planning",
+      "type": "heuristic",
+      "rule": "When no immediate tactic exists, improve the position’s least effective element.",
+      "description": "A quiet improvement is often better than forcing action that the position does not support.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part One / The Concept of Imbalances",
+        "Planning — Creating Your Own Future"
+      ]
+    },
+    {
+      "id": "R009",
+      "category": "Planning",
+      "type": "heuristic",
+      "rule": "Combine compatible advantages.",
+      "description": "Several modest imbalances can reinforce one another and become decisive when pursued under one coherent plan.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Nine / Other Imbalances",
+        "Mixing Imbalances"
+      ]
+    },
+    {
+      "id": "R010",
+      "category": "Planning",
+      "type": "heuristic",
+      "rule": "Do not confuse an evaluation with a plan.",
+      "description": "Knowing that one side is better is incomplete; specify which feature can be improved, attacked, exchanged, or converted.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part One / The Concept of Imbalances",
+        "Planning — Creating Your Own Future"
+      ]
+    },
+    {
+      "id": "R011",
+      "category": "Knights",
+      "type": "heuristic",
+      "rule": "Seek stable advanced squares for knights.",
+      "description": "A knight becomes powerful when it occupies a protected square from which enemy pawns cannot drive it away.",
+      "conditions": [
+        "The square influences useful targets or entry points."
+      ],
+      "exceptions": [],
+      "source_sections": [
+        "Part Two / Minor Pieces",
+        "Knights — Psychopaths of the Chessboard!"
+      ]
+    },
+    {
+      "id": "R012",
+      "category": "Knights",
+      "type": "heuristic",
+      "rule": "Improve the pawn structure to support the knight.",
+      "description": "Create protected squares and deny enemy pawn challenges so the knight’s activity becomes permanent.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Two / Minor Pieces",
+        "Knights — Psychopaths of the Chessboard!"
+      ]
+    },
+    {
+      "id": "R013",
+      "category": "Knights",
+      "type": "heuristic",
+      "rule": "Prefer knights in closed positions.",
+      "description": "Blocked pawn structures reduce the importance of long-range movement and give knights time to maneuver.",
+      "conditions": [],
+      "exceptions": [
+        "A bishop has an open, valuable diagonal or targets on both wings."
+      ],
+      "source_sections": [
+        "Part Two / Minor Pieces",
+        "Knights — Psychopaths of the Chessboard!"
+      ]
+    },
+    {
+      "id": "R014",
+      "category": "Knights",
+      "type": "heuristic",
+      "rule": "Use knights when access to both square colors matters.",
+      "description": "Unlike a bishop, a knight can eventually reach either color complex and can be the better piece when targets lie on both colors.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Bishops vs. Knights",
+        "Grudge Match"
+      ]
+    },
+    {
+      "id": "R015",
+      "category": "Knights",
+      "type": "heuristic",
+      "rule": "Do not judge a knight by its current square alone.",
+      "description": "Evaluate whether it has a viable route to a useful post; a knight without a route can remain ineffective.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Two / Minor Pieces",
+        "Knights — Psychopaths of the Chessboard!"
+      ]
+    },
+    {
+      "id": "R016",
+      "category": "Knights",
+      "type": "heuristic",
+      "rule": "Restrict enemy knights by controlling their forward squares.",
+      "description": "Taking away stable landing squares can reduce a knight to a defensive or passive role.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Two / Minor Pieces",
+        "Knights — Psychopaths of the Chessboard!"
+      ]
+    },
+    {
+      "id": "R017",
+      "category": "Knights",
+      "type": "heuristic",
+      "rule": "Avoid placing a knight on the rim without a concrete reason.",
+      "description": "Edge squares reduce a knight’s reach and often leave it without useful routes.",
+      "conditions": [],
+      "exceptions": [
+        "The rim square attacks an important target or is part of a clear maneuver."
+      ],
+      "source_sections": [
+        "Part Two / Minor Pieces",
+        "Knights — Psychopaths of the Chessboard!"
+      ]
+    },
+    {
+      "id": "R018",
+      "category": "Bishops",
+      "type": "heuristic",
+      "rule": "Open the position for bishops.",
+      "description": "Pawn exchanges and open diagonals increase the value of a long-range piece.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Two / Minor Pieces",
+        "Bishops — Speed Demons of the Diagonals"
+      ]
+    },
+    {
+      "id": "R019",
+      "category": "Bishops",
+      "type": "heuristic",
+      "rule": "Judge a bishop by what it does, not merely by whether it is called good or bad.",
+      "description": "A bishop outside its pawn chain or performing an essential defensive or attacking job may be useful even if its own pawns occupy its color.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "The Active Bishop",
+        "The Useful Bishop",
+        "The Tall-Pawn"
+      ]
+    },
+    {
+      "id": "R020",
+      "category": "Bishops",
+      "type": "heuristic",
+      "rule": "Avoid imprisoning a bishop behind fixed pawns on its own color.",
+      "description": "A bishop that has no active diagonal and merely guards pawns behaves like an oversized pawn.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "The Tall-Pawn"
+      ]
+    },
+    {
+      "id": "R021",
+      "category": "Bishops",
+      "type": "heuristic",
+      "rule": "Place pawns on the opposite color from your bishop when practical.",
+      "description": "This preserves the bishop’s mobility and lets the pawns control squares the bishop cannot.",
+      "conditions": [],
+      "exceptions": [
+        "Concrete structural or tactical needs require another setup."
+      ],
+      "source_sections": [
+        "Part Two / Minor Pieces",
+        "Bishops — Speed Demons of the Diagonals"
+      ]
+    },
+    {
+      "id": "R022",
+      "category": "Bishops",
+      "type": "heuristic",
+      "rule": "Exploit bishops on both wings.",
+      "description": "A bishop can switch attention quickly across the board, especially in open positions with targets on both flanks.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Two / Minor Pieces",
+        "Bishops — Speed Demons of the Diagonals"
+      ]
+    },
+    {
+      "id": "R023",
+      "category": "Bishops",
+      "type": "heuristic",
+      "rule": "Preserve the bishop pair when the position can be opened.",
+      "description": "Two bishops gain value when diagonals open and play occurs on both sides of the board.",
+      "conditions": [],
+      "exceptions": [
+        "Trading one bishop wins material, removes a key defender, or secures a superior remaining minor piece."
+      ],
+      "source_sections": [
+        "The Two Bishops"
+      ]
+    },
+    {
+      "id": "R024",
+      "category": "Bishops",
+      "type": "heuristic",
+      "rule": "When facing the bishop pair, consider exchanging one bishop.",
+      "description": "Removing one bishop converts the problem into a more manageable single minor-piece comparison.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "The Two Bishops",
+        "Bishops vs. Knights"
+      ]
+    },
+    {
+      "id": "R025",
+      "category": "Bishops",
+      "type": "heuristic",
+      "rule": "In opposite-colored-bishop middlegames, attack can outweigh material.",
+      "description": "The attacking bishop may operate on squares the defending bishop cannot contest.",
+      "conditions": [
+        "Queens or other attacking pieces remain."
+      ],
+      "exceptions": [
+        "In simplified endings, opposite-colored bishops often increase drawing chances."
+      ],
+      "source_sections": [
+        "Bishops of Opposite Colors"
+      ]
+    },
+    {
+      "id": "R026",
+      "category": "Minor pieces",
+      "type": "heuristic",
+      "rule": "Shape the position to favor your minor piece.",
+      "description": "If you own a bishop, seek openness and useful diagonals; if you own a knight, seek closed play and secure squares.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Bishops vs. Knights",
+        "Feeling the Minor Piece Tension"
+      ]
+    },
+    {
+      "id": "R027",
+      "category": "Minor pieces",
+      "type": "heuristic",
+      "rule": "Do not exchange the superior minor piece without compensation.",
+      "description": "A favorable bishop-versus-knight relationship is an asset that often grows as other features are stabilized.",
+      "conditions": [],
+      "exceptions": [
+        "The exchange wins material, eliminates counterplay, or creates a clearly superior ending."
+      ],
+      "source_sections": [
+        "Bishops vs. Knights",
+        "Feeling the Minor Piece Tension"
+      ]
+    },
+    {
+      "id": "R028",
+      "category": "Minor pieces",
+      "type": "heuristic",
+      "rule": "Exchange the opponent’s best minor piece when it removes a key advantage.",
+      "description": "A strategically favorable trade can neutralize an outpost, bishop pair, defender, or attacking piece.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Bishops vs. Knights",
+        "Feeling the Minor Piece Tension"
+      ]
+    },
+    {
+      "id": "R029",
+      "category": "Minor pieces",
+      "type": "heuristic",
+      "rule": "Compare future potential, not only present activity.",
+      "description": "A temporarily passive bishop may become strong after a pawn break, while an active knight may lack a permanent square.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Bishops vs. Knights",
+        "Feeling the Minor Piece Tension"
+      ]
+    },
+    {
+      "id": "R030",
+      "category": "Minor pieces",
+      "type": "heuristic",
+      "rule": "Fix targets before exploiting a superior minor piece.",
+      "description": "Stable pawn weaknesses give a better minor piece something durable to attack.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Bishops vs. Knights",
+        "Feeling the Minor Piece Tension"
+      ]
+    },
+    {
+      "id": "R031",
+      "category": "Rooks",
+      "type": "heuristic",
+      "rule": "Place rooks on open or half-open files.",
+      "description": "Rooks need unobstructed lines to penetrate and attack targets.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Three / Rooks",
+        "Files, Ranks, and Targets"
+      ]
+    },
+    {
+      "id": "R032",
+      "category": "Rooks",
+      "type": "heuristic",
+      "rule": "An open file matters only if it offers an entry point or target.",
+      "description": "Occupying a file without a useful destination can be decorative rather than productive.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Three / Rooks",
+        "Files, Ranks, and Targets"
+      ]
+    },
+    {
+      "id": "R033",
+      "category": "Rooks",
+      "type": "heuristic",
+      "rule": "Create an open file when your rooks can use it better.",
+      "description": "A pawn exchange or break is valuable when it gives your rooks access to the enemy position.",
+      "conditions": [
+        "Your rook can occupy or contest the file effectively."
+      ],
+      "exceptions": [],
+      "source_sections": [
+        "Creating an Open File"
+      ]
+    },
+    {
+      "id": "R034",
+      "category": "Rooks",
+      "type": "heuristic",
+      "rule": "Do not open a file prematurely.",
+      "description": "Prepare the rook placement first when opening the file immediately would let the opponent seize or neutralize it.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Waiting to Pull the File-Opening Trigger"
+      ]
+    },
+    {
+      "id": "R035",
+      "category": "Rooks",
+      "type": "heuristic",
+      "rule": "Contest an enemy-controlled file with a concrete purpose.",
+      "description": "Challenge the file when exchanges, penetration, or improved coordination favor you.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Stealing an Open File"
+      ]
+    },
+    {
+      "id": "R036",
+      "category": "Rooks",
+      "type": "heuristic",
+      "rule": "Penetrate on the seventh or eighth rank when possible.",
+      "description": "A rook on an advanced rank can attack pawns, restrict the king, and create mating threats.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Control of the 7th or 8th Ranks"
+      ]
+    },
+    {
+      "id": "R037",
+      "category": "Rooks",
+      "type": "heuristic",
+      "rule": "Double rooks when concentration on one file creates a real breakthrough.",
+      "description": "Doubling is useful when it wins control, supports penetration, or increases pressure on a fixed target.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Three / Rooks",
+        "Files, Ranks, and Targets"
+      ]
+    },
+    {
+      "id": "R038",
+      "category": "Rooks",
+      "type": "heuristic",
+      "rule": "Activate rooks before launching flank operations.",
+      "description": "Passive rooks often make an otherwise promising attack or pawn advance unsound.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Three / Rooks",
+        "Files, Ranks, and Targets"
+      ]
+    },
+    {
+      "id": "R039",
+      "category": "Material",
+      "type": "heuristic",
+      "rule": "Treat material as one imbalance, not the whole position.",
+      "description": "Extra material can be outweighed by king danger, initiative, development, space, or superior pieces.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Four / Psychological Meanderings",
+        "Material — Fear of Giving Up or Taking Material"
+      ]
+    },
+    {
+      "id": "R040",
+      "category": "Material",
+      "type": "heuristic",
+      "rule": "Take material when the position permits it.",
+      "description": "Do not reject a sound gain merely from fear of complications; calculate whether the opponent has adequate compensation.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Four / Psychological Meanderings",
+        "Material — Fear of Giving Up or Taking Material"
+      ]
+    },
+    {
+      "id": "R041",
+      "category": "Material",
+      "type": "heuristic",
+      "rule": "Return material when it neutralizes the opponent’s compensation.",
+      "description": "Giving back part of an advantage can simplify, complete development, improve king safety, or reach a favorable ending.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Four / Psychological Meanderings",
+        "Material — Fear of Giving Up or Taking Material"
+      ]
+    },
+    {
+      "id": "R042",
+      "category": "Psychology",
+      "type": "heuristic",
+      "rule": "Replace “I must” with an objective comparison of candidate moves.",
+      "description": "Rigid thinking creates panic and hides alternatives.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Mental Breakdown",
+        "Overcoming the Trap of “I Can’t” and “I Must”"
+      ]
+    },
+    {
+      "id": "R043",
+      "category": "Psychology",
+      "type": "heuristic",
+      "rule": "Do not obey the opponent’s apparent threat automatically.",
+      "description": "Check whether the threat is real, whether it can be ignored, or whether a stronger counter-threat exists.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Macho Chess",
+        "The Art of Insistence"
+      ]
+    },
+    {
+      "id": "R044",
+      "category": "Psychology",
+      "type": "heuristic",
+      "rule": "Advance your own agenda when it is more urgent.",
+      "description": "Strong play often means making the opponent respond to your plan rather than passively reacting.",
+      "conditions": [
+        "Your move does not overlook a forcing refutation."
+      ],
+      "exceptions": [],
+      "source_sections": [
+        "Pushing Your Own Agenda"
+      ]
+    },
+    {
+      "id": "R045",
+      "category": "Psychology",
+      "type": "heuristic",
+      "rule": "Avoid lazy moves that do not improve anything.",
+      "description": "Every non-forcing move should serve a definable purpose tied to the position.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Various States of Chess Consciousness",
+        "Lazy/Soft Moves"
+      ]
+    },
+    {
+      "id": "R046",
+      "category": "Psychology",
+      "type": "heuristic",
+      "rule": "Use patience when the advantage is static.",
+      "description": "If your advantage will persist, improve the position before forcing a breakthrough.",
+      "conditions": [],
+      "exceptions": [
+        "The opponent has immediate dynamic counterplay."
+      ],
+      "source_sections": [
+        "Lack of Patience"
+      ]
+    },
+    {
+      "id": "R047",
+      "category": "Psychology",
+      "type": "heuristic",
+      "rule": "Pay attention to the opponent’s last move.",
+      "description": "Identify what changed, what was threatened, and what was weakened before calculating your reply.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Pay Attention!"
+      ]
+    },
+    {
+      "id": "R048",
+      "category": "Targets",
+      "type": "heuristic",
+      "rule": "Create or identify a fixed target before attacking.",
+      "description": "A durable weakness gives pieces a stable objective and reduces the defender’s freedom.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Five / Target Consciousness",
+        "Weak Pawns — The Sound of Ripe Fruit Falling"
+      ]
+    },
+    {
+      "id": "R049",
+      "category": "Targets",
+      "type": "heuristic",
+      "rule": "Attack a weakness with more force than the defender can supply.",
+      "description": "Pressure becomes meaningful when it ties down pieces, wins the target, or forces a concession elsewhere.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Five / Target Consciousness",
+        "Weak Pawns — The Sound of Ripe Fruit Falling"
+      ]
+    },
+    {
+      "id": "R050",
+      "category": "Targets",
+      "type": "heuristic",
+      "rule": "Provoke pawn moves that leave permanent weaknesses.",
+      "description": "A pawn cannot move backward, so induced advances can create holes and fixed targets.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Five / Target Consciousness",
+        "Weak Pawns — The Sound of Ripe Fruit Falling"
+      ]
+    },
+    {
+      "id": "R051",
+      "category": "Pawn structure",
+      "type": "heuristic",
+      "rule": "Do not label a pawn weak unless it can be attacked or imposes a restriction.",
+      "description": "A theoretical defect matters only when the opponent can exploit it or when it limits your pieces.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Five / Target Consciousness",
+        "Weak Pawns — The Sound of Ripe Fruit Falling"
+      ]
+    },
+    {
+      "id": "R052",
+      "category": "Pawn structure",
+      "type": "heuristic",
+      "rule": "Blockade an isolated pawn before attacking it.",
+      "description": "Stopping its advance removes its dynamic potential and makes it easier to pile up pressure.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "The Isolated Pawn"
+      ]
+    },
+    {
+      "id": "R053",
+      "category": "Pawn structure",
+      "type": "heuristic",
+      "rule": "Use an isolated pawn dynamically before it becomes a static target.",
+      "description": "An isolated pawn can support active pieces, space, and central breaks, but may weaken in a simplified ending.",
+      "conditions": [
+        "Enough pieces remain to generate activity."
+      ],
+      "exceptions": [],
+      "source_sections": [
+        "The Isolated Pawn"
+      ]
+    },
+    {
+      "id": "R054",
+      "category": "Pawn structure",
+      "type": "heuristic",
+      "rule": "Attack the square in front of a backward pawn.",
+      "description": "That square is often a stable entry point because the pawn cannot advance safely.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "The Backward Pawn"
+      ]
+    },
+    {
+      "id": "R055",
+      "category": "Pawn structure",
+      "type": "heuristic",
+      "rule": "Exploit the open or half-open file beside a backward pawn.",
+      "description": "The pawn and its supporting squares can become long-term targets for heavy pieces.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "The Backward Pawn"
+      ]
+    },
+    {
+      "id": "R056",
+      "category": "Pawn structure",
+      "type": "heuristic",
+      "rule": "Judge doubled pawns by the files and squares they control.",
+      "description": "Doubled pawns may be weak, but they can also open files, control key squares, and support useful activity.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Doubled Pawns"
+      ]
+    },
+    {
+      "id": "R057",
+      "category": "Pawn structure",
+      "type": "heuristic",
+      "rule": "Fix enemy pawns on squares your pieces can attack.",
+      "description": "A fixed pawn cannot escape pressure and may also restrict its own pieces.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Five / Target Consciousness",
+        "Weak Pawns — The Sound of Ripe Fruit Falling"
+      ]
+    },
+    {
+      "id": "R058",
+      "category": "Weak squares",
+      "type": "heuristic",
+      "rule": "Occupy a weak square with a piece that cannot be chased by pawns.",
+      "description": "A hole becomes valuable when it supports penetration, pressure, or restriction.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Weak Squares"
+      ]
+    },
+    {
+      "id": "R059",
+      "category": "Statics vs. dynamics",
+      "type": "heuristic",
+      "rule": "When you have a static advantage, restrain the opponent’s dynamic play.",
+      "description": "A lasting advantage becomes easier to use after counterplay and tactical resources are reduced.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Six / Statics vs. Dynamics"
+      ]
+    },
+    {
+      "id": "R060",
+      "category": "Statics vs. dynamics",
+      "type": "heuristic",
+      "rule": "When you have a temporary advantage, act before it disappears.",
+      "description": "A lead in development, initiative, exposed king, or temporary piece activity usually demands energetic play.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Six / Statics vs. Dynamics"
+      ]
+    },
+    {
+      "id": "R061",
+      "category": "Statics vs. dynamics",
+      "type": "heuristic",
+      "rule": "Use dynamics to compensate for structural defects.",
+      "description": "Active play can justify weak pawns or squares when it creates immediate threats or initiative.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Six / Statics vs. Dynamics"
+      ]
+    },
+    {
+      "id": "R062",
+      "category": "Statics vs. dynamics",
+      "type": "heuristic",
+      "rule": "If the opponent owns the long-term advantages, seek complications.",
+      "description": "Simplification generally helps the side whose advantages will survive into the ending.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Six / Statics vs. Dynamics"
+      ]
+    },
+    {
+      "id": "R063",
+      "category": "Statics vs. dynamics",
+      "type": "heuristic",
+      "rule": "If you own the long-term advantages, consider favorable simplification.",
+      "description": "Trading attacking pieces or ending counterplay can expose the opponent’s permanent weaknesses.",
+      "conditions": [],
+      "exceptions": [
+        "An exchange removes the key piece needed to exploit the advantage."
+      ],
+      "source_sections": [
+        "Part Six / Statics vs. Dynamics"
+      ]
+    },
+    {
+      "id": "R064",
+      "category": "Space",
+      "type": "heuristic",
+      "rule": "Use a space advantage to improve piece placement and restrict the opponent.",
+      "description": "More territory creates room to maneuver while limiting the defender’s useful squares.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Seven / Space",
+        "Crushing Your Opponent in Space’s Embrace"
+      ]
+    },
+    {
+      "id": "R065",
+      "category": "Space",
+      "type": "heuristic",
+      "rule": "Do not rush just because you have more space.",
+      "description": "A space advantage is often durable; prepare the breakthrough and prevent counterplay first.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Seven / Space",
+        "Crushing Your Opponent in Space’s Embrace"
+      ]
+    },
+    {
+      "id": "R066",
+      "category": "Space",
+      "type": "heuristic",
+      "rule": "When cramped, exchange pieces.",
+      "description": "Fewer pieces reduce congestion and make the remaining army easier to coordinate.",
+      "conditions": [
+        "The exchange does not surrender a critical defender or worsen another imbalance."
+      ],
+      "exceptions": [],
+      "source_sections": [
+        "Fighting Against Space",
+        "Exchange Pieces!"
+      ]
+    },
+    {
+      "id": "R067",
+      "category": "Space",
+      "type": "heuristic",
+      "rule": "When cramped, challenge the pawn chain with pawn breaks.",
+      "description": "A timely break can open lines, free squares, and undermine the source of the opponent’s space.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Fighting Against Space",
+        "Use Pawn Breaks!"
+      ]
+    },
+    {
+      "id": "R068",
+      "category": "Space",
+      "type": "heuristic",
+      "rule": "Recognize that space-gaining pawns can leave weak squares behind.",
+      "description": "Advanced pawns control territory but may no longer protect squares in their wake.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Gains in Space = Potential Weak Squares"
+      ]
+    },
+    {
+      "id": "R069",
+      "category": "Space",
+      "type": "heuristic",
+      "rule": "Attack an overextended pawn center at its base or with breaks.",
+      "description": "A large center can become a target if it cannot advance safely or receive adequate support.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "A Space-Gaining Pawn Center Might be a Target"
+      ]
+    },
+    {
+      "id": "R070",
+      "category": "Space",
+      "type": "heuristic",
+      "rule": "Operate on the side where you have more room.",
+      "description": "The spatial edge usually permits easier concentration and maneuvering on that wing.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Seven / Space",
+        "Crushing Your Opponent in Space’s Embrace"
+      ]
+    },
+    {
+      "id": "R071",
+      "category": "Passed pawns",
+      "type": "heuristic",
+      "rule": "Create a passed pawn when it will distract or tie down enemy pieces.",
+      "description": "Even before promotion, a passer can force defensive placement and create opportunities elsewhere.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Eight / Passed Pawns",
+        "Baby Queens on the Run"
+      ]
+    },
+    {
+      "id": "R072",
+      "category": "Passed pawns",
+      "type": "heuristic",
+      "rule": "Support a passed pawn with pieces and, when useful, other pawns.",
+      "description": "A passer rarely succeeds by advancing alone; coordination determines whether it becomes dangerous.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "A Little Help From Its Friends"
+      ]
+    },
+    {
+      "id": "R073",
+      "category": "Passed pawns",
+      "type": "heuristic",
+      "rule": "Advance a passed pawn when the advance improves its power without losing it.",
+      "description": "The value of a passer usually rises as it approaches promotion, but premature movement can expose it to blockade.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Eight / Passed Pawns",
+        "Baby Queens on the Run"
+      ]
+    },
+    {
+      "id": "R074",
+      "category": "Passed pawns",
+      "type": "heuristic",
+      "rule": "Use a dynamic passed pawn as a tactical weapon.",
+      "description": "A passer can open lines, deflect pieces, or support an attack even when it will not queen.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "The Dynamic Passer"
+      ]
+    },
+    {
+      "id": "R075",
+      "category": "Passed pawns",
+      "type": "heuristic",
+      "rule": "Blockade an enemy passed pawn as early as practical.",
+      "description": "A stable blockader stops its advance and allows the pawn to be attacked from behind or from the side.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Blockades"
+      ]
+    },
+    {
+      "id": "R076",
+      "category": "Passed pawns",
+      "type": "heuristic",
+      "rule": "Place the blockader where it is protected and active.",
+      "description": "The ideal blockading piece should stop the pawn while contributing to other tasks.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Blockades"
+      ]
+    },
+    {
+      "id": "R077",
+      "category": "Passed pawns",
+      "type": "heuristic",
+      "rule": "Do not overvalue a passed pawn that is blockaded, weak, or irrelevant to the main battle.",
+      "description": "Some passers consume support without creating a real promotion threat.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Three Kinds of Useless Passed Pawns"
+      ]
+    },
+    {
+      "id": "R078",
+      "category": "Passed pawns",
+      "type": "heuristic",
+      "rule": "Create a second weakness or passer when one front is fully blockaded.",
+      "description": "A defender tied to one passer may be unable to meet a threat on the other wing.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Eight / Passed Pawns",
+        "Baby Queens on the Run"
+      ]
+    },
+    {
+      "id": "R079",
+      "category": "Opening play",
+      "type": "heuristic",
+      "rule": "Choose openings whose recurring imbalances you understand and enjoy.",
+      "description": "A repertoire is more coherent when its pawn structures and plans suit your preferred kinds of positions.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Creating an Opening Repertoire"
+      ]
+    },
+    {
+      "id": "R080",
+      "category": "Opening play",
+      "type": "heuristic",
+      "rule": "Learn the plans and structures behind the moves.",
+      "description": "Memorized sequences are fragile unless you understand the imbalances they are intended to create.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Integrating Imbalances With Your Opening Choices"
+      ]
+    },
+    {
+      "id": "R081",
+      "category": "Opening play",
+      "type": "heuristic",
+      "rule": "When theory ends, evaluate the resulting imbalances immediately.",
+      "description": "The transition from memorization to independent play should begin with a fresh positional assessment.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Part Nine / Other Imbalances",
+        "Imbalances in the Opening"
+      ]
+    },
+    {
+      "id": "R082",
+      "category": "Opening play",
+      "type": "heuristic",
+      "rule": "Do not chase opening chaos without understanding the resulting position.",
+      "description": "Tactical complications are useful only when their risks and structural consequences suit you.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Waylaid into Opening Chaos"
+      ]
+    },
+    {
+      "id": "R083",
+      "category": "Study",
+      "type": "heuristic",
+      "rule": "Study master games by pausing to predict plans and moves.",
+      "description": "Active prediction trains evaluation and planning more effectively than merely replaying moves.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Appendix / Instructive Articles",
+        "The Study of Master Games"
+      ]
+    },
+    {
+      "id": "R084",
+      "category": "Study",
+      "type": "heuristic",
+      "rule": "Organize training around identifiable weaknesses.",
+      "description": "A study program should target the areas where your games repeatedly reveal poor understanding or execution.",
+      "conditions": [],
+      "exceptions": [],
+      "source_sections": [
+        "Creating a Study Program"
+      ]
+    }
+  ]
+}
