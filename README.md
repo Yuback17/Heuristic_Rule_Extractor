@@ -21,7 +21,7 @@ Folder Structure:
     * IBoardQuery interface
 
 - results. Contains:
-   - Puzzle_Test
+   - Puzzle_Test: csv files with the search results for each puzzle.
    - Quiet_Positions_Test
-   - Texel Tuner
-   - Validation
+   - Texel Tuner. json files with weitghts and metadata
+   - Validation. Auxiliary files: binaries are too large (>25MB) for this folder
