@@ -1,0 +1,901 @@
+You are reviewing a positional chess evaluation rule, its test FENs, and its observed evaluation results from a knowledge-distillation pipeline. A discrepancy was detected between expected test signs and actual evaluated results.
+
+Carefully look at the data in all three sections below before drawing conclusions. Check the rule's logic, constants, gating, and sign conventions against the test FENs (legality, piece/pawn counts, color symmetry, one-sidedness, and preconditions) and against the observed results. Do not guess or invent interface members, helper methods, or engine behavior not present in the provided materials.
+
+Clearly state:
+1. Whether a correction is needed (Yes / No / Uncertain).
+2. Where the issue likely lies (Rule function/constants/gates, Test FENs, or Both).
+3. Concrete revisions (updated C# function/constants/registry comment and/or Tests_<RuleName> array if a correction is needed, or a brief note if no change is needed).
+
+Respect these design constraints when proposing any code or test changes:
+- Target the exact IBoardQuery / BitBoards interface and naming conventions used in the original prompt and generated code.
+- Keep the rule self-contained inside the partial class (no shared helpers, no using directives or wrapper class/namespace in the code block, named constants for thresholds/parameters, integer math only, safe on empty bitboards, no exceptions, color-symmetric).
+- Follow the test sign convention from White's point of view (SingleColor uses White minus Black; BothColors is from White's perspective; SymmetricOrRelative uses Math.Sign(scale - 256), where -1 = scaled below 256, 0 = 256, and +1 is invalid).
+
+Respond using this exact structure:
+### Verdict
+- Correction needed: <Yes | No | Needs manual verification>
+- Issue location: <Function | Test FENs | Both | Indeterminate>
+- Summary: <1-3 sentences explaining what the data shows>
+
+### Proposed Changes
+<Provide updated C# function, constants, registry comment, and/or Tests_<RuleName> array if a change is needed; otherwise write "No code or test changes proposed.">
+
+### Review Notes
+- <Note any data nuances, edge cases, or assumptions from carefully inspecting the three sections>
+
+---
+### 1. Original Prompt
+
+You are an expert chess engine programmer. Implement each chess evaluation rule below as its own self-contained static C# function.
+The rules in one request are independent: write each one as if it were the only rule, share no code between rules, and do not let the choices made for one rule change another.
+
+# Inputs
+- The board interface source, given after these instructions (IBoardQuery, its types, and signature-only stubs of the static class BitBoards).
+- A list of rules, as JSON, given last (usually one to seven rules that are similar to each other). In each rule the field "steps" is the algorithm: follow it, and state any deviation in the Notes. The field "interface_calls" lists members the algorithm is expected to use; it is a hint, neither required nor exhaustive.
+
+# What the function may use
+- IBoardQuery, BitBoards, and the other types in the interface source (namespace Chess.Contracts).
+- The enum EvalGate (given below) and the .NET base library, including System.Numerics.BitOperations.
+- Nothing else: no shared helper files, no other engine classes. Small private static helper functions are fine.
+- Do not invent interface members. If the rule needs something the interface does not offer, approximate it with what exists and list the missing member under "Interface wishes" in the Notes.
+
+# Conventions
+- Squares are 0..63 with a1 = 0 and h8 = 63. file = sq & 7, rank = sq >> 3. Bit i of every ulong is square i.
+- Colors are bool isBlack. Relative rank = isBlack ? 7 - rank : rank. A white pawn moves +8, a black pawn -8.
+- Sets of squares are ulong bitboards returned by value. Keep them in local variables freely; there is no scratch buffer.
+- Iterate a bitboard with: while (bb != 0) { int sq = BitOperations.TrailingZeroCount(bb); bb &= bb - 1; ... }. Count with BitOperations.PopCount.
+- All attack and mobility queries are pseudo-legal (HasLegalMove is the exception). Attack sets include squares occupied by either color.
+- For the real position, read the attack set of a piece with SquaresAttackedFrom(sq), which equals PieceAt(sq).attBitboard (cached; origin square excluded, blockers included). Call BitBoards.GetBishopAttacks / GetRookAttacks / GetQueenAttacks(sq, occupancy) only for a position that does not exist on the board: a piece removed from the occupancy, only some pieces blocking, or an origin square holding another piece (for example the king's square). They also exclude the origin square and include the first blocker on each ray, of either color.
+- BitBoards.Between[a, b] holds the squares strictly between a and b when they share a rank, file or diagonal, and 0 otherwise (also 0 for neighbors).
+- Test for an empty square with PieceIndexAt(square) == 0.
+- A distance between two squares is the Chebyshev distance (the number of king moves, max of the file and rank differences) unless the rule says otherwise.
+- Handle empty sets explicitly: when there is no piece of a kind (for example no pawns), a term that needs the nearest one contributes 0 and is skipped.
+- Values are in centipawns. A positive value is good for the side being scored.
+- Evaluate the position as it is. Phrases such as "can attack", "can reach" or "could be attacked" mean "attacks or reaches now", read from the current attack sets and lines. Never make moves or look ahead.
+- The rule must treat the colors symmetrically: the value for isBlack = false on a position equals the value for isBlack = true on the same position with colors swapped and the board flipped vertically.
+
+# Speed
+Each function will run inside the search loop, combined with about 180 others. Make it fast:
+- No allocations, no LINQ, no collections, no string work.
+- Prefer bitboard operations over loops over squares. Compute anything that does not depend on the loop once, outside it.
+- Return early when the rule cannot apply.
+- The overloads that take a ref ColorBitBoardMaps exist for hot loops where the color is fixed.
+- The code must never throw: guard shifts and square arithmetic against the board edges (squares outside 0..63, file wrap-around). Both kings are on the board; assume nothing else.
+- No static mutable state: the search may run in several threads.
+
+# Rule kinds
+Every rule function has this signature, given by the delegate HeuristicEvalFunc:
+```csharp
+public delegate int HeuristicEvalFunc(IBoardQuery board, bool isBlack);
+
+public enum EvalKind
+{
+    SingleColor = 0,          // evaluates the color isBlack and returns the value for that color; the engine adds white minus black
+    BothColors = 1,           // handles both colors itself and returns the value from White's point of view; isBlack is ignored
+    SymmetricOrRelative = 2   // returns a draw scale 0..256 (256 = no change) that does not depend on the color; isBlack is ignored
+}
+```
+Choose the kind from the rule: BothColors when its "output" says it is scored once per position (not once per side), SymmetricOrRelative when the output is a draw scale or a multiplier of the evaluation, otherwise SingleColor.
+
+# Gate
+```csharp
+[Flags]
+public enum EvalGate
+{
+    Always = 0, Opening = 1, Middlegame = 2, Endgame = 4, PawnEndgame = 8, SinglePawnEndgame = 16,
+    RookEndgame = 32, MinorPieceEndgame = 64, OppositeBishops = 128, RookPawnVsRook = 256, WrongBishopCandidate = 512
+}
+```
+A rule runs if Gate == Always or (Gate & activeGates) != 0. Gate is EvalGate.Always only when applies_when states no phase or material condition. Otherwise turn applies_when into the narrowest Gate value that expresses its phase or material condition (several flags can be combined with |), so the function never tests the phase itself. A condition that no gate expresses (for example "the king has not castled") is tested inside the function, which then returns 0 (or 256 for SymmetricOrRelative).
+
+# Constants and weight
+The engine tunes ONE weight per rule, outside the function. The function returns its raw value (centipawns, or a draw scale for SymmetricOrRelative) and knows nothing about weights.
+- The JSON field "parameters" lists the internal constants of the rule: bonuses, penalties, fractions, tables, thresholds, caps. Declare each one as a local const at the top of the function, in upper case (loose_piece_fraction becomes LOOSE_PIECE_FRACTION), with a one-line comment saying what it means and its unit. A table is a private static readonly int[] field next to the function, named <RULENAME>_<TABLE>.
+- Choose typical values yourself, so that the output stays in the range given by the rule's "output" field. Integer arithmetic only (for a percentage, value * PERCENT / 100).
+- Every threshold, count, distance and score is a named constant, also when the steps give it as a number (for example a minimum of 5 squares). Bare numbers in the code are limited to 0, 1, -1, 100 in percentage arithmetic, and board geometry (8, 7, 63, shifts, masks, indices).
+- You may add a constant the JSON does not list, if the steps need one; say so under Deviations in the Notes.
+
+# Required output
+For each rule, in the order given, write one section that starts with the line `=== RULE <uid> ===` (the rule's uid, for example `=== RULE M-049 ===`) and contains, in this order:
+
+1. ONE C# code block with these three items, written as the members that will sit inside the one static class holding all rules: no class, no namespace, no using directives (the engine adds `using System; using System.Numerics; using Chess.Contracts;`).
+   a. The function: `public static int Eval_<RuleName>(IBoardQuery board, bool isBlack) { ... }`
+      - <RuleName> is the rule's uid without the dash, an underscore, and the rule's name in PascalCase without spaces or punctuation (for example M049_LoosePiecesPenalty).
+      - Other members allowed next to it: the table fields above and private helper functions. Each name starts with the function's <RuleName>, so that nothing collides with another rule.
+   b. The registry entry, as ONE comment line, exactly in this form (Kind and Gate chosen as above):
+      `// AllRules entry: new HeuristicRule("<RuleName>", EvalKind.<Kind>, EvalGate.<Gate>, Eval_<RuleName>),`
+   c. The tests: `public static readonly (string Fen, int ExpectedSign)[] Tests_<RuleName> = { ... };`
+      At least three legal FEN positions: one where the rule should give a positive value, one negative, and one where it should be zero (for SymmetricOrRelative: a reduction below 256 and a value of 256). ExpectedSign is -1, 0 or +1, from White's point of view for SingleColor and BothColors (for SingleColor the harness evaluates the function for White minus the function for Black); for SymmetricOrRelative -1 means a scale below 256 and 0 means 256. Include a color-mirrored version of at least one test. Check every FEN by hand for legality and for the feature it is meant to show. For SingleColor the tested value is white minus black, so the feature must appear for one side only: two rooks facing each other on a file with the kings behind them pin each other, and the two values cancel to 0.
+2. The Notes of that rule, with these headings:
+   - Queries used: the IBoardQuery and BitBoards members the code calls.
+   - Deviations: where the code differs from the rule's steps, and why.
+   - Proxies: what is approximated.
+   - Constants: each constant, its value, and a short reason.
+   - Interface wishes: members you needed and the interface does not have.
+   - Performance: anything that costs more than a few bitboard operations.
+   - Uncertain: chess-theory details or FENs you could not verify. If you are not sure of a chess-theory detail, say so here instead of presenting it as fact.
+
+Write nothing outside these sections.
+
+# Format example
+This is a finished answer for one rule, written for a different request. It shows the format only: do not copy its logic, constants or values.
+
+=== RULE M-049 ===
+```csharp
+public static int Eval_M049_LoosePiecesPenalty(IBoardQuery board, bool isBlack)
+{
+    const int LOOSE_PIECE_FRACTION = 6;       // percent of the piece's Value
+    const int THREATENED_EXTRA_FRACTION = 3;  // extra percent when a cheaper enemy piece attacks it
+
+    ulong pieces = board.GetSquares(isBlack, PieceType.Knight) | board.GetSquares(isBlack, PieceType.Bishop)
+                 | board.GetSquares(isBlack, PieceType.Rook) | board.GetSquares(isBlack, PieceType.Queen);
+
+    int looseValue = 0;      // sum of the Values of the loose pieces
+    int threatenedValue = 0; // sum of the Values of the loose pieces that a cheaper enemy piece attacks
+
+    while (pieces != 0)
+    {
+        int sq = BitOperations.TrailingZeroCount(pieces);
+        pieces &= pieces - 1;
+
+        if (board.GetAttackersToSquare(sq, isBlack) != 0) continue; // defended
+
+        int value = board.PieceAt(sq).Value;
+        looseValue += value;
+
+        int cheapest = board.LowestAttackerValue(sq, !isBlack);     // 0 if no enemy piece attacks it
+        if (cheapest != 0 && cheapest < value) threatenedValue += value;
+    }
+
+    return -(looseValue * LOOSE_PIECE_FRACTION + threatenedValue * THREATENED_EXTRA_FRACTION) / 100;
+}
+
+// AllRules entry: new HeuristicRule("M049_LoosePiecesPenalty", EvalKind.SingleColor, EvalGate.Middlegame, Eval_M049_LoosePiecesPenalty),
+
+public static readonly (string Fen, int ExpectedSign)[] Tests_M049_LoosePiecesPenalty =
+{
+    ("4k3/8/8/8/3N4/8/8/4K3 w - - 0 1", -1),   // white knight d4 undefended
+    ("4k3/8/8/3n4/8/8/8/4K3 w - - 0 1", +1),   // mirror: black knight d5 undefended
+    ("4k3/8/8/8/3N4/4P3/8/4K3 w - - 0 1", 0),  // knight d4 defended by the pawn on e3
+};
+```
+
+Notes
+Queries used: GetSquares, GetAttackersToSquare, PieceAt, LowestAttackerValue.
+Deviations: the rule lists one constant (loose_piece_fraction); the "increased if a cheaper enemy piece attacks it" step needs its own, so I added THREATENED_EXTRA_FRACTION.
+Proxies: "could attack it next move" is read as "attacks it now" (LowestAttackerValue is pseudo-legal and ignores pins on the attacker).
+Constants: LOOSE_PIECE_FRACTION 6 and THREATENED_EXTRA_FRACTION 3, both in percent of the piece Value; a loose knight costs about 19 cp, up to about 29 cp if threatened.
+Interface wishes: none.
+Performance: one GetAttackersToSquare call per non-pawn piece; defended pieces exit early through `continue`.
+Uncertain: whether the king should count as a defender (GetAttackersToSquare includes it); I kept it.
+
+
+# Interface source
+using System;
+using System.Numerics;
+using System.Runtime.CompilerServices;
+using System.Text;
+using Chess.GameLogic;  //remove for external developers
+
+
+namespace Chess.Contracts
+{
+
+    
+     public static class BitBoards
+      {
+          public const ulong FileA = 0x0101010101010101UL;
+          public const ulong FileB = FileA << 1;
+          public const ulong FileC = FileA << 2;
+          public const ulong FileD = FileA << 3;
+          public const ulong FileE = FileA << 4;
+          public const ulong FileF = FileA << 5;
+          public const ulong FileG = FileA << 6;
+          public const ulong FileH = FileA << 7;
+
+          public const ulong Rank1 = 0x00000000000000FFUL;
+          public const ulong Rank2 = Rank1 << 8;
+          public const ulong Rank3 = Rank1 << 16;
+          public const ulong Rank4 = Rank1 << 24;
+          public const ulong Rank5 = Rank1 << 32;
+          public const ulong Rank6 = Rank1 << 40;
+          public const ulong Rank7 = Rank1 << 48;
+          public const ulong Rank8 = Rank1 << 56;
+
+          public static readonly ulong[] Files;        // Files[0] = FileA ... Files[7] = FileH
+          public static readonly ulong[] Ranks;        // Ranks[0] = Rank1 ... Ranks[7] = Rank8
+          public static readonly ulong DarkSquares;    // a1 is dark
+          public static readonly ulong LightSquares;
+          public static readonly ulong CenterSquares;  // d4, e4, d5, e5  
+
+          public static readonly ulong[,] Between; // squares strictly between a and b when they share a rank, file or diagonal; 0 otherwise (also 0 for neighbors)
+
+          public static readonly ulong[][] PawnAttacks;         // PawnAttacks[isBlack ? 1 : 0][sq] = squares a pawn of that color on sq attacks
+          public static readonly ulong[] KnightAttacks;         // [sq]
+          public static readonly ulong[] KingAttacks;           // [sq]
+          public static readonly ulong[][] PassedPawnMasks;     // [isBlack ? 1 : 0][sq] = same and adjacent files, ranks ahead of sq
+          public static readonly ulong[] IsolatedPawnMasks;     // [sq] = adjacent files
+
+          // Attacks from any square for any occupancy; the origin square is not included, blockers are included.
+          public static extern ulong GetBishopAttacks(int sq, ulong occupancy);
+          public static extern ulong GetRookAttacks(int sq, ulong occupancy);
+          public static extern ulong GetQueenAttacks(int sq, ulong occupancy);
+      }
+
+
+
+
+      public enum FileState : byte
+      {
+          /// <summary>Both colors have at least one pawn on the file.</summary>
+          Closed = 0,
+          /// <summary>White has no pawn on the file but black has at least one (white rooks can use it).</summary>
+          SemiOpenForWhite = 1,
+          /// <summary>Black has no pawn on the file but white has at least one (black rooks can use it).</summary>
+          SemiOpenForBlack = 2,
+          /// <summary>Neither color has a pawn on the file.</summary>
+          Open = 3
+      }
+
+      // --- Supporting Types & Enums ---
+
+      public enum PieceType : byte
+      {
+          None = 0,
+          Pawn = 1,
+          Knight = 2,
+          Bishop = 3,
+          Rook = 4,
+          Queen = 5,
+          King = 6
+      }
+
+
+      [Flags]
+      public enum CastlingRights : byte
+      {
+          None = 0,
+          WhiteKing = 1 << 0, // 1
+          WhiteQueen = 1 << 1, // 2
+          BlackKing = 1 << 2, // 4
+          BlackQueen = 1 << 3,  // 8
+
+
+          White = WhiteKing | WhiteQueen, // 0011
+          Black = BlackKing | BlackQueen, // 1100
+          All = White | Black           // 1111
+      }
+
+
+
+
+
+      public struct PieceData
+      {
+
+          public ulong attBitboard; //Attack Bitboard for this piece. The origin square is not included, blockers are included.
+          public short Value;    //Base Value in centipawns
+          public sbyte Square;   //square (0..63) this piece occupies
+          public PieceType Type; //current PieceType of this piece
+          public sbyte myCsign;  //Sign to apply when computing capture increments (isBlack? 1 : -1) 
+          public bool isPawn;    //is this piece a pawn?
+          public bool isBlack;   //is this piece of Black color? (true: yes) 
+          public byte mobility;  //count of squares available (pseudo-legal)
+
+      }
+
+      public struct ColorBitBoardMaps
+      {
+          public ulong[] PosMaps;
+          public ulong[] AttMaps;
+      }
+
+        [Flags]
+    public enum PawnStatusFlags : uint
+    {
+        None = 0,
+        Passed = 1 << 0,
+        Isolated = 1 << 1,
+        Doubled = 1 << 2,
+        Backward = 1 << 3,
+        CandidatePassed = 1 << 4
+    }
+
+
+
+
+
+    public interface IBoardQuery
+    {
+        
+        /// <summary>
+        /// Squares occupied by the pieces of the given color and type (the board's piece bitboard).
+        /// Equivalent to: (isBlack ? ref blackMap : ref whiteMap).PosMaps[(int)type]
+        /// </summary>
+        ulong GetSquares(bool isBlack, PieceType type);
+
+        /// <summary>
+        /// Squares occupied by any piece of the given color.
+        /// Equivalent to: (isBlack ? ref blackMap : ref whiteMap).PosMaps[7]
+        /// </summary>
+        ulong Occupancy(bool isBlack);
+
+        /// <summary>
+        /// Squares occupied by any piece of either color.
+        /// </summary>
+        ulong AllOccupancy { get; }
+
+        /// <summary>
+        /// Union of the squares attacked by all pieces of the given color and type (the board's attack bitboard).
+        /// Sliders respect blockers. Squares occupied by pieces of either color are included, so a square holding an own piece is a defended squaBitBoards. Pawns attack diagonally only. Pseudo-legal.
+        /// Equivalent to: (isBlack ? ref blackMap : ref whiteMap).AttMaps[(int)type]
+        /// </summary>
+        ulong AttacksBy(bool isBlack, PieceType type);
+
+        /// <summary>
+        /// Union of AttacksBy over all piece types of the given color, king included. Pseudo-legal.
+        /// Equivalent to:  (isBlack ? ref blackMap : ref whiteMap).AttMaps[7]
+        /// </summary>
+        ulong AttackMask(bool isBlack);     
+
+
+        /// <summary>
+        ///Returns a mutable reference to the relevant ColorAttackMaps struct.
+        ///This struct contains two bitboard arrays: PosMaps[] (storing individual piece position bitboards from indices 1 to 6 and consolidated occupancy at index 7)
+        /// and AttMaps[] (storing piece attack masks from indices 1 to 6 and combined color attacks at index 7)
+        /// </summary>
+
+        ref ColorBitBoardMaps GetColorMapReference(bool isBlack);
+
+
+        // ============================================================
+        // Piece presence & counts
+        // ============================================================
+
+        /// <summary>
+        /// Total number of pieces of the given color and type currently on the board.
+        /// </summary>
+        int PieceCount(bool isBlack, PieceType type);
+
+        /// <summary>
+        /// Total number of pieces of the given color and type currently on the board.
+        /// </summary>
+        /// <remarks>
+        /// Performance optimization for situations where colorMap is re-used.
+        /// </remarks>
+        int PieceCount(ref ColorBitBoardMaps colorMap, PieceType type);
+
+        /// <summary>
+        /// What piece occupies the given squaBitBoards. If the square is unoccupied, 
+        /// returns a reference to the sentinel empty piece data at index 0.
+        /// </summary>
+        ref readonly PieceData PieceAt(int square);
+
+        /// <summary>
+        /// Index of the piece that occupies the given squaBitBoards. 0 if unoccupied.
+        /// Pieces are stored in a PieceData array where index 0 is unused.
+        int PieceIndexAt(int square);
+
+        /// <summary>
+        /// Sum of standard piece values for the given color, expressed in centipawns
+        /// It considers King's base Material = 0
+        /// </summary>
+
+        int MaterialValue(bool isBlack);
+
+        /// <summary>
+        /// Sum of the base values of the knights, bishops, rooks, and queens of the given color, in centipawns (pawns and king excluded).
+        /// Zero means the side has only king and pawns.
+        /// </summary>
+
+        int NonPawnMaterial(bool isBlack);
+
+        /// <summary>
+        /// Packed signature of the piece counts of both sides (per color and piece type). Equal keys mean equal material.
+        /// Used to recognize material combinations and to index endgame knowledge tables.
+        long MaterialKey();
+
+        /// <summary>
+        /// True if neither side can force mate by any sequence of legal moves, judged from material alone (for example king against king, or king and one minor piece against king).
+        /// </summary>
+
+        bool HasInsufficientMaterial();
+
+
+
+        /// <summary>
+        /// Number of knights and bishops of the given color that no longer stand on their starting squares.
+        /// </summary>
+
+        int DevelopedMinors(bool isBlack);
+
+
+        // ============================================================
+        // Attack / mobility
+        // ============================================================
+
+
+
+        /// Returns the minimum material value of any enemy piece attacking the specified square 
+        /// (Least Valuable Attacker / LVA), where the enemy color is determined by enemyIsBlack
+
+        int LeastValuableAttackerValue(int square, bool enemyIsBlack);
+
+        /// <summary>
+        /// Returns a bitboard of squares that a piece at the given square can reach, 
+        /// filtered to include only squares not attacked by the enemy.
+        /// </summary>
+        ulong GetSafeDestinationSquares(int pieceSquare);
+
+        /// <summary>
+        /// Squares attacked by the piece at square (blockers respected for sliding pieces).
+        /// Returns 0 if the square has no piece.
+        /// Pseudo-legal
+        /// </summary>
+        ulong SquaresAttackedFrom(int square);
+
+        /// <summary>
+        /// Squares holding a piece of color=isBlack that attacks the given target squaBitBoards.
+        /// Core primitive for king safety, Static Exchange Evaluation, and outposts.
+
+        ulong GetAttackersToSquare(ref ColorBitBoardMaps map, int square, bool isBlack);
+
+        /// <summary>
+        /// Squares holding a piece of color=isBlack that attacks the given target squaBitBoards.
+        /// Core primitive for king safety, Static Exchange Evaluation, and outposts.
+        /// </summary>
+        ulong GetAttackersToSquare(int square, bool isBlack);
+
+        /// <summary>
+        /// Like GetAttackersToSquare, but also includes sliders of color=isBlack lined up behind another attacking slider of the same color (batteries).
+        /// </summary>CenterSquares
+        /// <remarks>
+        /// Performance optimization for hot loops where the color is invariant.
+        /// </remarks>
+
+        ulong SquaresAttackedByXRay(ref ColorBitBoardMaps map, int square, bool isBlack);
+
+        ulong SquaresAttackedByXRay(int square, bool isBlack);
+
+
+        /// <summary>
+        /// Shortcut boolean over GetAttackersToSquare - true if at least one piece of Color=isBlack
+        /// attacks the given squaBitBoards.
+        /// </summary>
+        bool IsSquareAttacked(int square, bool isBlack);
+
+
+        /// <summary>
+        /// Shortcut boolean over GetAttackersToSquare - true if at least one piece of Color=isBlack
+        /// attacks the given squaBitBoards.
+        /// </summary>
+        /// // <remarks>
+        /// Performance optimization for hot loops where the color is invariant.
+        /// </remarks>
+        bool IsSquareAttacked(ref ColorBitBoardMaps map, int square);
+
+
+        /// <summary>
+        /// Number of squares a piece on this square can move to (pseudo-legal)
+        /// Returns -1 if the square is empty
+        int MobilityCount(int square);
+
+        /// <summary>
+        /// Aggregate mobility across all pieces of the given color and type
+        /// </summary>
+        int MobilityCount(bool isBlack, PieceType type);
+
+        /// <summary>
+        /// Aggregate mobility across all pieces of the given color and type, excluding squares attacked by enemy pawns.
+        /// Pseudo-legal.
+        /// </summary>
+        int SafeMobilityCount(bool isBlack, PieceType type);
+
+
+        /// <summary>
+        /// Base value (PieceData.Value) of the cheapest piece of color=isBlack that attacks the squaBitBoards.
+        /// Returns 0 if no piece of that color attacks it. Pseudo-legal.
+        /// </summary>
+        int LowestAttackerValue(int square, bool isBlack);
+
+        /// <summary>
+        /// Static exchange evaluation of capturing on toSquare with the piece on fromSquare, in centipawns from the capturer's point of view.
+        /// Exposes the engine's existing SEE to heuristics.
+        /// </summary>
+        int StaticExchange(int fromSquare, int toSquare);
+     
+
+        /// <summary>
+        /// Number of enemy pieces attacked by a piece of color=isBlack that has a lower base value.
+        /// </summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        int ThreatCount(bool isBlack);
+
+
+        /// <summary>
+        /// Number of pseudo-legal moves of color=isBlack whose destination square is not attacked by an enemy piece of lower base value.
+        /// Leverages pre-maintained per-piece AttMaps for maximum performance.
+        /// </summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        int SafeMoveCount(bool isBlack);
+
+        /// <summary>
+        /// Squares of the non-pawn, non-king pieces of color=isBlack that no piece of the same color defends. Pseudo-legal.
+        /// </summary>
+
+        ulong UndefendedPieces(bool isBlack);
+
+        /// <summary>
+        /// Squares of the pieces of color=isBlack that are the sole defender of two or more own pieces that an enemy piece attacks.
+        /// </summary>
+        ulong OverloadedDefenders(bool isBlack);
+
+        // ============================================================
+        // Pawn structure
+        // ============================================================
+
+
+
+
+        /// <summary>
+        /// Returns the Status of the Pawn at square, according to PawnStatusFlags definition.
+        /// Merges several functions into one to avoid overlaps in computations. If more than one
+        /// single status functions is required, using this combined status function is preferred
+        /// </summary>
+        PawnStatusFlags GetPawnStatus(int square);
+
+
+
+        /// <summary>
+        /// True if the pawn on this square has no opposing pawns able to block or
+        /// capture it on its way to promotion (same file or adjacent files, ahead
+        /// of it from its own perspective). Assumes a pawn is actually on this squaBitBoards.
+        /// </summary>
+        bool IsPassedPawn(int square);
+
+        /// <summary>
+        /// True if the pawn on this square has no friendly pawns on adjacent files.
+        /// </summary>
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        bool IsIsolatedPawn(int square);
+
+        /// <summary>
+        /// True if there is more than one friendly pawn on this square's file.
+        /// </summary>
+        bool IsDoubledPawn(int square);
+
+        /// <summary>
+        /// True if the pawn on this square has no friendly pawn on an adjacent file on the same rank or behind it 
+        /// (so none can ever protect it) and its stop square is attacked by an enemy pawn.
+        /// Assumes a pawn is actually on this squaBitBoards.
+        /// </summary>
+
+        bool IsBackwardPawn(int square);
+
+
+        /// <summary>
+        /// Overload to use if piece color is already known (saves lookup to _board[] and pieces)
+        /// </summary>
+        bool IsBackwardPawn(int square, bool isBlack);
+
+
+        /// <summary>
+        /// True if the pawn on this square is not passed but has at least as many friendly pawns 
+        /// able to support its advance (adjacent files, same rank or behind) as enemy pawns able to stop it.
+        /// Assumes a pawn is actually on this squaBitBoards.
+        /// </summary>
+
+        bool IsCandidatePassedPawn(int square);
+
+        /// <summary>
+        /// Count of pawns of the given color on the given file (0=a-file .. 7=h-file).
+        /// </summary>
+        int PawnsOnFile(int file, bool isBlack);
+
+        /// <summary>
+        /// State of the file (0=a-file .. 7=h-file) with respect to pawns of both colors: Closed, SemiOpenForWhite, SemiOpenForBlack, or Open.
+        /// Replaces two PawnsOnFile calls.
+        /// </summary>
+
+
+        FileState FileOpenness(int file);
+
+        /// <summary>
+        /// Number of pawns of color=isBlack standing on squares of the given square color.
+        /// color: 0 = dark squares (a1 is dark), 1 = light squares. Square color is ((sq & 7) + (sq >> 3)) & 1.
+        /// </summary>
+        int PawnsOnSquareColor(bool isBlack, int color);
+
+        /// <summary>
+        /// Returns a read-only span over the pre-allocated pawn chains for the specified color, 
+        /// filtered to contain only the active chains.
+        /// </summary>
+
+        ReadOnlySpan<ulong> GetPawnChains(bool isBlack);
+
+
+        /// <summary>
+        /// ulong representing the contiguous chain of friendly pawns that includes the pawn on this square, if any.
+        /// Returns 0 if the square is empty, not a pawn, or not part of a chain.
+        /// </summary>
+        ulong PawnChainAt(int square);
+
+        /// <summary>
+        /// Square of the rearmost pawn (the base) of the given chain.
+        /// </summary>
+        int ChainBaseSquare(ulong chain, bool isBlack);
+
+        /// <summary>
+        /// Squares holding an enemy pawn that a pawn of color=isBlack attacks (pawn levers available to that side).
+        /// </summary>
+
+        ulong PawnTensionSquares(bool isBlack);
+
+        /// <summary>
+        /// True if a pawn of color=isBlack can still protect the square: some friendly pawn 
+        /// on an adjacent file stands on a rank behind the square and could advance to attack it.
+        /// </summary>
+        bool CanBeCoveredByPawn(int square, bool isBlack);
+
+        /// <summary>
+        /// Squares in the own half of color=isBlack (relative ranks 3 to 5) that none of its pawns can ever cover.
+        /// </summary>
+        ulong Holes(bool isBlack);
+
+        /// <summary>
+        /// Squares of the pawns of color=isBlack whose stop square (directly ahead) is occupied by any piece.
+        /// </summary>
+        ulong BlockedPawns(bool isBlack);
+
+        /// <summary>
+        /// Number of pawn pairs of opposite colors that block each other head-on (facing pawns on adjacent ranks of the same file), for the whole board.
+        /// </summary>
+        int LockedPawnPairs();
+
+
+        // ============================================================
+        // King safety
+        // ============================================================
+
+        /// <summary>
+        /// Square currently occupied by the given color's king.
+        /// </summary>
+        /// <remarks>
+
+        int KingSquare(bool isBlack);
+
+        /// <summary>
+        /// True if the given color has castled during the game. Cannot be inferred from the king square and castling rights alone.
+        /// </summary>
+        /// <remarks>
+        /// Tracked incrementally during active game moves. When loading an arbitrary FEN position, 
+        /// default to false as historical castling execution cannot be inferred from FEN state alone.
+        /// </remarks>
+        bool HasCastled(bool isBlack);
+
+        /// <summary>
+        /// Count of squares inside the king's 3x3 area that are attacked by any enemy piece. 
+        /// Provides a lightweight measure of enemy control and pressure around the king.
+        /// </summary>
+        int KingZoneAttackedSquaresCount(bool kingIsBlack);
+
+        /// <summary>
+        /// Count of unique enemy pieces attacking squares in the king's 3x3 area.
+        /// </summary>
+        int KingZoneAttackers(bool kingIsBlack);
+
+        /// <summary>
+        /// Count of shielding pawns still present in their starting relative position.
+        /// </summary>
+
+        int PawnShieldIntegrity(bool isBlack);
+
+        /// <summary>
+        /// True if the two kings stand on opposite wings (one on files a to d, the other on files e to h).
+        /// </summary>
+        bool KingsOnOppositeWings();
+
+        /// <summary>
+        /// Squares of the pawns of color=isBlack that stand on the king's file and the two adjacent files, up to two ranks ahead of the king.
+        /// Unlike PawnShieldIntegrity, it includes pawns that have left their starting relative position.
+        /// </summary>
+        ulong ShieldPawnSquares(bool isBlack);
+
+        /// <summary>
+        /// Sum of piece-type weights of the unique enemy pieces that attack at least one square of the 3x3 zone around the king of color=isBlack.
+        /// Unlike KingZoneAttackers, each piece is counted once and weighted by type. Weights are engine-configurable.
+        /// </summary>
+        int KingZoneAttackWeight(bool isBlack);
+
+
+        /// <summary>
+        /// Number of squares adjacent to the king of color=isBlack that are not occupied by its own pieces and not attacked by the enemy. Pseudo-legal.
+        /// </summary>
+        int KingEscapeSquares(bool isBlack);
+
+
+        /// <summary>
+        /// Number of checks available to the opponent against the king of color=isBlack from squares that the pieces of color=isBlack do not attack.
+        /// Pseudo-legal.
+        /// </summary>
+        int SafeChecks(bool isBlack);
+
+        /// <summary>
+        /// Squares of the pieces of color=isBlack pinned to their own king by an enemy slider (absolute pins).
+        /// </summary>
+
+        ulong PinnedPieces(bool isBlack);
+
+        // ============================================================
+        // Positional / control
+        // ============================================================
+
+        /// <summary>
+        /// Shortcut/alias for IsSquareAttacked, framed for positional-control
+        /// heuristics (e.g. "does White control e5"). Semantically identical -
+        /// kept separate for readability at call sites if desired.
+        /// </summary>
+        bool ControlsSquare(int square, bool isBlack);
+
+        /// <summary>
+        /// True if the square cannot be challenged by an enemy pawn (no enemy pawn
+        /// on an adjacent file can advance to attack it) and is currently defended
+        /// by a friendly pawn.
+        /// </summary>
+
+        bool IsOutpost(int square, bool isBlack);
+
+        /// <summary>
+        /// Aggregate control of the center squares (d4, d5, e4, e5) by the given color. 
+        /// Count of ControlsSquare() over the relevant central squares.
+        /// </summary>
+        int CenterControl(bool isBlack);
+
+        /// <summary>
+        /// Net number of squares in the enemy half of the board that color=isBlack controls and the opponent does not.
+        /// </summary>
+        int SpaceCount(bool isBlack);
+
+        /// <summary>
+        /// Squares of the backward pawns of color=isBlack (IsBackwardPawn is true for each).
+        /// </summary>
+        ulong BackwardPawns(bool isBlack);
+
+        /// <summary>
+        /// Squares of strategic importance for color=isBlack: outposts (IsOutpost), 
+        /// squares in front of enemy backward pawns, and open-file entry squares on the enemy seventh and eighth ranks.
+        /// </summary>
+
+        ulong KeySquares(bool isBlack);
+
+        // ============================================================
+        // Game state
+        // ============================================================
+
+
+        bool BlackToMove { get; }
+
+
+        CastlingRights Castling { get; }
+
+
+        int EnPassantSquare { get; }
+
+
+        int HalfmoveClock { get; }
+
+        /// <summary>
+        /// Move counter of the game, starting at 1 and increasing after each black move.
+        /// HalfmoveClock cannot replace it: it resets on captures and pawn moves.
+        /// </summary>
+        int FullmoveNumber { get; }
+
+        /// <summary>
+        /// Hash key of the current position (probably already on Board for the transposition table). Used for opening book lookups.
+        /// </summary>
+        ulong PositionKey { get; }
+
+        /// <summary>
+        /// True if the given color has at least one fully legal move (king safety checked).
+        /// Needed for stalemate detection, since all other queries are pseudo-legal.
+        /// </summary>
+        bool HasLegalMove(bool isBlack);
+
+        /// <summary>
+        /// Game phase measure from 0 (bare endgame) to 256 (all pieces on the board), computed from the remaining non-pawn material.
+        /// The scale is a suggestion and can be changed.
+        /// </summary>
+        int GamePhase { get; }
+
+        /// <summary>
+        /// Measure of how open the position is: fewer pawns and more open files give a higher value.
+        /// Suggested range 0 to 100.
+        /// </summary>
+        int Openness();
+
+
+    }
+}
+
+# Rules
+[
+  {
+  "uid": "O-008",
+  "id": "Avoid grabbing pawns at expense of development",
+  "originalGroup": "opening",
+  "origin": "existing",
+  "type": "other (development)",
+  "description": "Penalize winning a pawn with the queen or a piece while leaving the rest of the army undeveloped.",
+  "source": "Lasker, Chess Strategy",
+  "applies_when": "Opening phase: GamePhase above the opening threshold",
+  "interface_calls": [
+    "MaterialValue",
+    "DevelopedMinors",
+    "GetSquares",
+    "PieceIndexAt"
+  ],
+  "steps": [
+    "Compute the material difference with MaterialValue for both colors and skip the rule unless the side is ahead by about one pawn",
+    "Compute the development deficit: the opponent\u0027s DevelopedMinors minus the side\u0027s",
+    "Check whether the queen has left its starting square (GetSquares, PieceIndexAt)",
+    "If the deficit is 2 or more and the queen has moved, apply a penalty that cancels part of the pawn\u0027s value (proxy for the principle)"
+  ],
+  "output": "Non-positive value, typically 0 to about -60 centipawns.",
+  "parameters": [
+    "pawn_grab_penalty",
+    "deficit_threshold"
+  ]
+}
+]
+
+---
+### 2. LLM Outcome (Code, Tests, and Notes)
+ public static int Eval_O008_AvoidGrabbingPawnsAtExpenseOfDevelopment(IBoardQuery board, bool isBlack)
+ {
+     const int PAWN_GRAB_PENALTY = 45;     // centipawns penalized for grabbing a pawn while undeveloped
+     const int DEFICIT_THRESHOLD = 2;      // minimum development deficit (opponent minors - own minors)
+     const int MIN_PAWN_ADVANTAGE = 70;    // minimum material lead in centipawns (~1 pawn)
+     const int MAX_PAWN_ADVANTAGE = 150;   // maximum material lead in centipawns (~1 pawn)
+     const int WHITE_QUEEN_START_SQ = 3;   // d1
+     const int BLACK_QUEEN_START_SQ = 59;  // d8
+
+     int materialDiff = board.MaterialValue(isBlack) - board.MaterialValue(!isBlack);
+     if (materialDiff < MIN_PAWN_ADVANTAGE || materialDiff > MAX_PAWN_ADVANTAGE)
+         return 0;
+
+     int deficit = board.DevelopedMinors(!isBlack) - board.DevelopedMinors(isBlack);
+     if (deficit < DEFICIT_THRESHOLD)
+         return 0;
+
+     ulong queens = board.GetSquares(isBlack, PieceType.Queen);
+     if (queens == 0)
+         return 0;
+
+     int queenStartSq = isBlack ? BLACK_QUEEN_START_SQ : WHITE_QUEEN_START_SQ;
+     if ((queens & (1UL << queenStartSq)) != 0)
+         return 0;
+
+     return -PAWN_GRAB_PENALTY;
+ }
+
+ // AllRules entry: new HeuristicRule("O008_AvoidGrabbingPawnsAtExpenseOfDevelopment", EvalKind.SingleColor, EvalGate.Opening, Eval_O008_AvoidGrabbingPawnsAtExpenseOfDevelopment),
+
+ public static readonly (string Fen, int ExpectedSign)[] Tests_O008_AvoidGrabbingPawnsAtExpenseOfDevelopment =
+ {
+     ("rnb1kbnr/pppp1ppp/4p3/8/4q3/5N2/PPPPBPPP/RN1QK2R b KQkq - 1 4", +1), // Black grabbed e4 pawn with Q, deficit 2 (0 vs 2)
+     ("rn1qk2r/ppppbppp/5n2/4Q3/8/4P3/PPPP1PPP/RNB1KBNR b KQkq - 2 5", -1), // mirror: White grabbed e5 pawn with Q, deficit 2 (0 vs 2)
+     ("rnb1kbnr/pppp1ppp/4p3/8/4q3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 4", 0), // Black grabbed e4 pawn with Q, deficit only 1 (0 vs 1)
+     ("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", 0),       // starting position: equal material, queens home
+ };
+---
+### 3. FEN Test Results
+     ("rnb1kbnr/pppp1ppp/4p3/8/4q3/5N2/PPPPBPPP/RN1QK2R b KQkq - 1 4", +1) result -> 0
+     ("rn1qk2r/ppppbppp/5n2/4Q3/8/4P3/PPPP1PPP/RNB1KBNR b KQkq - 2 5", -1) result -> 0
+     ("rnb1kbnr/pppp1ppp/4p3/8/4q3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 4", 0) result -> 0
+     ("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", 0) result -> 0
+
+
+
+
