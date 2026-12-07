@@ -19,3 +19,9 @@ Folder Structure:
          - Run Statistical Analysis on the loaded data
     * Source Files for Functions
     * IBoardQuery interface
+
+- results. Contains:
+   - Puzzle_Test
+   - Quiet_Positions_Test
+   - Texel Tuner
+   - Validation
