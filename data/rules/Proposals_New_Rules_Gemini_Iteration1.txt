@@ -1,0 +1,52 @@
+Opening:
+Flank opening transposition recognition;Recognize opening transpositions from flank openings (like 1.Nf3 or 1.c4) into standard classical or central pawn structures.;Modern Opening Theory;other (opening book)
+Temporary piece sacrifice for initiative;Reward offering a temporary pawn or piece sacrifice in the opening to seize the initiative and disrupt enemy development.;Morphy, Tal, Romantic Era Theory;attack/mobility
+Prophylactic waiting move in closed openings;Reward flexible prophylactic pawn moves like h3 or h6 in closed openings to prevent enemy minor piece pins and create flight squares.;Petrosian, Modern Opening Theory;other (strategy)
+Closing the center with a pawn wedge;Reward locking the center with a pawn push when holding a space advantage or launching a flank attack against delayed castling.;Nimzowitsch, My System;pawn structure
+Bishop exchange on c3 or f6 for structural damage;Reward capturing on c3 or f6 with a bishop to double the opponent's pawns when it creates long-term structural weaknesses.;Nimzowitsch, Capablanca;pawn structure
+Early queen centralization via intermediate check;Reward bringing the queen to a central square with tempo via a safe check or tactical threat, avoiding early exposure penalties.;Modern Opening Theory;attack/mobility
+Symmetrical center resolution evaluation;Evaluate the strategic implications of early symmetrical center resolutions, noting when it equalizes or preserves attacking chances.;Tarrasch, Steinitz;pawn structure
+Premature piece exchange penalty;Penalize trading off active central pieces too early in the opening without gaining structural benefits or relieving cramped positions.;Capablanca, Chess Fundamentals;piece presence & counts
+Flank pawn storm against stalled center;Reward launching an early flank pawn storm when the opponent's central development and counterplay are completely locked or stalled.;Kasparov, Modern Opening Theory;attack/mobility
+
+
+Middle Game:
+King on opposite-side castling pawn storm path penalty;Penalize having the king castled on a flank where enemy pawns have already safely advanced past the 4th rank without friendly blockading pieces.;Mikhail Tal, Classical Attack Principles;king safety
+King safety evaluation scaled by queen presence;Scale down all king safety penalties and attacking bonuses significantly if the defending side has forced a queen exchange.;Chess Programming Wiki, Evaluation Dynamics;king safety
+Fianchetto hole exploitation bonus;Reward placing a knight or bishop on the f3/h3 or f6/h6 hole after an enemy pawn has advanced to g3 or g6 without its defending bishop.;Silman, Reassess Your Chess;king safety
+Castled king rook battery break bonus;Reward placing a friendly queen/bishop/rook battery aimed directly at the h-pawn or h-file to break open a castled position via sacrifices.;Classical attacking technique (Spielmann, Kasparov);attack/mobility
+Outpost pawn support from rank 4/5 bonus;Reward a knight occupying an outpost supported by two friendly pawns forming a wedge behind or alongside it.;Nimzowitsch, My System;attack/mobility
+Outpost occupied by opponent minor piece penalty;Penalize allowing an enemy minor piece to settle into a hole on the 4th or 5th rank where no friendly pawn can ever attack it.;Steinitz, Nimzowitsch;attack/mobility
+Rook on semi-open file targeting weak pawn bonus;Reward placing a rook on a semi-open file directly opposite an enemy backward or isolated pawn, preventing its advance.;Tarrasch, Modern Chess Strategy;attack/mobility
+Bishops of same color complex redundancy penalty;Penalize having a bad bishop alongside pawns locked on the exact same color complex, effectively acting as an extra tall pawn.;Silman, Reassess Your Chess;attack/mobility
+Rook behind enemy pawn wave penalty;Penalize a rook positioned directly behind friendly pawns, obstructing their forward advance during a central or flank pawn storm.;Nimzowitsch, My System;attack/mobility
+Center pawn tension resolution preference;Evaluate the tactical impact of maintaining vs resolving pawn tension (e.g., d4 vs e5), rewarding the side that maintains dynamic flexibility.;Kotov, Think Like a Grandmaster;pawn structure
+Karlsbad structure minority attack bonus;Reward advancing the a and b pawns against an enemy c6-d5 pawn chain to create an isolated c6 pawn or weak d5 square.;Classical Technique (Queen's Gambit Exchange);pawn structure
+Maroczy Bind central containment bonus;Reward pawns on c4 and e4 against an enemy d6/e6 setup, locking down the d5 square and restricting minor piece mobility.;Maroczy, Kasparov;pawn structure
+Pawn chain apex attack penalty;Penalize attacking the front or apex of a fixed pawn chain directly instead of its vulnerable base.;Nimzowitsch, My System;pawn structure
+Passed pawn blockade by knight bonus;Reward using a knight as the blockading piece over a queen or rook, keeping heavy pieces active elsewhere while completely stopping the pawn.;Nimzowitsch, My System;pawn structure
+Over-extended pawn weakness penalty;Penalize pawns advanced to the 5th or 6th rank that lack sufficient piece support and leave permanent holes in their wake.;Steinitz, Lasker;pawn structure
+Unprotected piece targeted by enemy queen penalty;Penalize any undefended piece that aligns with an enemy queen or rook along an open file, rank, or diagonal (X-Ray tactical vulnerability).;John Nunn, Secrets of Practical Chess;other (tactical vulnerability)
+Desperado piece tactic potential;Recognize pieces that are trapped or lost and reward move sequences where they sacrifice themselves to destroy enemy pawns/structure before dying.;Classical tactics;other (tactical vulnerability)
+Fianchettoed bishop trade penalty when king castled on that wing;Penalize trading off a fianchettoed bishop if the king is castled on that side, leaving severe weak color complex holes.;Silman, Reassess Your Chess;piece presence & counts
+Queen and knight battery attacking synergy;Reward queen and knight dynamic combinations in the middlegame, which often out-coordinate queen and bishop in chaotic, asymmetrical attacks.;Capablanca, Kasparov;piece presence & counts
+Rook pair on open central files bonus;Reward occupying both central open files (d and e files) with rooks, restricting the enemy's strategic options across the entire board.;Classical principle;piece presence & counts
+Space advantage scaling with minor pieces;Increase the space advantage evaluation bonus when more minor pieces remain on the board, and decrease it as minor pieces are traded off.;Silman, Reassess Your Chess;other (strategy)
+Over-loaded defender penalty;Penalize a piece tasked with defending two or more critical squares or tactical threats simultaneously.;Classical tactics;other (tactical vulnerability)
+
+
+
+End Game:
+
+Vancura position recognition;Recognize the drawing defensive method in rook endgames where the defending rook checks the enemy king from the side file at a safe distance.;Vancura, Fine;other (known theoretical positions)
+Side-check defense in rook endgames;Reward checking the enemy king from the side file to prevent it from approaching the defending pawns or supporting its own pawn advancement.;Dvoretsky, Endgame Manual;attack/mobility
+Corresponding squares mapping;Recognize advanced king opposition patterns where non-adjacent squares correspond to each other to maintain critical spatial control or force a breakthrough.;Averbakh, Dvoretsky;other (king opposition)
+Knight blockading multiple pawns;Reward a knight that successfully blockades two or more enemy pawns by jumping between pivot squares where pawns cannot attack it.;Fine, Basic Chess Endings;pawn structure
+Queen vs rook third-rank defense;Recognize the classical defensive setup where a lone rook on the third rank prevents the enemy queen from invading or forcing a direct mating net.;Fine, Basic Chess Endings;other (known theoretical positions)
+Underpromotion to rook or bishop detection;Detect specific tactical promotion options to a rook or bishop to avoid immediate stalemate traps or secure required drawing mechanisms.;Chess Programming Wiki, classical tactics;other (pawn races)
+Rook and pawn vs rook defensive cut-off distance;Evaluate the distance between the defending rook and the advancing pawn along the rank or file, penalizing passive or distant placement.;Dvoretsky, Endgame Manual;attack/mobility
+Bishop fortress with locked pawns;Recognize drawing fortresses where a bishop locks down enemy pawns on its color complex while the defending king seals all entry squares.;Silman, Complete Endgame Course;other (known theoretical positions)
+Long-range rook checks from behind;Reward checking the enemy king from maximum distance along a file or rank to force it away from defending or supporting its pawns.;Tarrasch, Modern Chess Strategy;attack/mobility
+Advanced king triangulation and zig-zag;Recognize multi-step rectangular or triangular king maneuvers designed to lose a tempo without altering relative board geometry.;Dvoretsky, Endgame Manual;other (tempo)
+Passed pawn shouldering obstruction;Reward placing a king diagonally ahead of an enemy passed pawn (shouldering) to physically block its path and force it outward.;Dvoretsky, Endgame Manual;other (king activity)
+Shared color complex pawn vulnerability;Penalize having all pawns fixed on the exact same color squares as your own bishop, rendering it a "bad" piece unable to defend against enemy incursions.;Silman, Complete Endgame Course;pawn structure
