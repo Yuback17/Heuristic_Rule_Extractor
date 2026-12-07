@@ -1,0 +1,85 @@
+id,category,rule,status,catalog_uids,note
+R001,Planning,Identify the position’s imbalances before choosing a plan.,not_evaluable,,Meta planning
+R002,Planning,Base the plan on the most important imbalance.,not_evaluable,,Meta planning
+R003,Planning,Use favorable imbalances and reduce unfavorable ones.,not_evaluable,,Meta planning
+R004,Planning,Imagine the position you want before selecting moves.,not_evaluable,,Meta planning
+R005,Planning,Let the position dictate the plan.,not_evaluable,,Meta planning
+R006,Planning,Reassess after every meaningful change.,not_evaluable,,Meta planning
+R007,Planning,Do not start an attack without a positional or tactical justification.,not_evaluable,"M-086, M-019",Attack justification is only proxied by attacker-count scaling
+R008,Planning,"When no immediate tactic exists, improve the position’s least effective element.",candidate,"M-021, M-042, M-031",Worst-placed piece: aggregate mobility (M-021) hides one very passive piece; M-042 needs the piece to be attacked
+R009,Planning,Combine compatible advantages.,not_evaluable,,Combination of terms is the evaluator/tuner job
+R010,Planning,Do not confuse an evaluation with a plan.,not_evaluable,,Meta planning
+R011,Knights,Seek stable advanced squares for knights.,covered,"M-030, M-044",
+R012,Knights,Improve the pawn structure to support the knight.,covered,M-030 (IsOutpost),
+R013,Knights,Prefer knights in closed positions.,covered,"M-079, E-036",
+R014,Knights,Use knights when access to both square colors matters.,covered,E-035 (inverse),
+R015,Knights,Do not judge a knight by its current square alone.,candidate,,"Knight route to an outpost (reachable in 1-2 knight moves). Needs a lookahead-style query, which conflicts with the ""attacks now"" convention"
+R016,Knights,Restrict enemy knights by controlling their forward squares.,partial,"M-040, M-041, M-051",Denying enemy knight landing squares is covered via key squares; no rule on enemy knight safe mobility
+R017,Knights,Avoid placing a knight on the rim without a concrete reason.,covered,"M-031, O-016",
+R018,Bishops,Open the position for bishops.,covered,"M-079, M-029, O-017",
+R019,Bishops,"Judge a bishop by what it does, not merely by whether it is called good or bad.",covered,"M-032, M-033","Mobility-based, partly"
+R020,Bishops,Avoid imprisoning a bishop behind fixed pawns on its own color.,covered,"M-032, E-056, O-019",
+R021,Bishops,Place pawns on the opposite color from your bishop when practical.,covered,"M-032, M-033",
+R022,Bishops,Exploit bishops on both wings.,candidate,,Bishop (or bishop pair) attacking targets on both wings. Low priority
+R023,Bishops,Preserve the bishop pair when the position can be opened.,covered,"M-078, E-037, O-029",
+R024,Bishops,"When facing the bishop pair, consider exchanging one bishop.",not_evaluable,,Move-choice advice; the value is in M-078
+R025,Bishops,"In opposite-colored-bishop middlegames, attack can outweigh material.",covered,"M-083, E-038",
+R026,Minor pieces,Shape the position to favor your minor piece.,covered,M-079,
+R027,Minor pieces,Do not exchange the superior minor piece without compensation.,not_evaluable,,Exchange decision
+R028,Minor pieces,Exchange the opponent’s best minor piece when it removes a key advantage.,not_evaluable,,Exchange decision
+R029,Minor pieces,"Compare future potential, not only present activity.",not_evaluable,,Needs look-ahead
+R030,Minor pieces,Fix targets before exploiting a superior minor piece.,not_evaluable,,Plan ordering
+R031,Rooks,Place rooks on open or half-open files.,covered,"M-022, M-023, O-015, M-080",
+R032,Rooks,An open file matters only if it offers an entry point or target.,covered,M-024,Entry-point idea
+R033,Rooks,Create an open file when your rooks can use it better.,not_evaluable,,Plan
+R034,Rooks,Do not open a file prematurely.,not_evaluable,,Plan
+R035,Rooks,Contest an enemy-controlled file with a concrete purpose.,candidate,"M-022, M-025","File control: who controls a contested open file (rooks/queens on it, enemy rook facing). No rule scores contested files"
+R036,Rooks,Penetrate on the seventh or eighth rank when possible.,covered,"M-026, M-024, E-028",
+R037,Rooks,Double rooks when concentration on one file creates a real breakthrough.,covered,M-025,
+R038,Rooks,Activate rooks before launching flank operations.,partial,"M-028, E-027",Only indirectly
+R039,Material,"Treat material as one imbalance, not the whole position.",covered,M-077,Material plus all other terms
+R040,Material,Take material when the position permits it.,not_evaluable,,Decision
+R041,Material,Return material when it neutralizes the opponent’s compensation.,not_evaluable,,Decision
+R042,Psychology,Replace “I must” with an objective comparison of candidate moves.,not_evaluable,,Psychology
+R043,Psychology,Do not obey the opponent’s apparent threat automatically.,not_evaluable,,Psychology
+R044,Psychology,Advance your own agenda when it is more urgent.,not_evaluable,M-052,Psychology; initiative proxy exists
+R045,Psychology,Avoid lazy moves that do not improve anything.,not_evaluable,,Psychology
+R046,Psychology,Use patience when the advantage is static.,not_evaluable,,Psychology
+R047,Psychology,Pay attention to the opponent’s last move.,not_evaluable,,Needs move history
+R048,Targets,Create or identify a fixed target before attacking.,partial,M-043,"M-043 covers attackers vs defenders on weak pawns, not fixedness"
+R049,Targets,Attack a weakness with more force than the defender can supply.,covered,M-043,
+R050,Targets,Provoke pawn moves that leave permanent weaknesses.,covered,"M-076, M-041","Result of the provocation, not the provocation"
+R051,Pawn structure,Do not label a pawn weak unless it can be attacked or imposes a restriction.,covered,M-043,Attackability condition. M-056 and M-059 penalize unconditionally
+R052,Pawn structure,Blockade an isolated pawn before attacking it.,candidate,"M-073, M-040, M-045",Blockade of an isolated or backward pawn (own piece on its stop square). M-045 only handles passed pawns
+R053,Pawn structure,Use an isolated pawn dynamically before it becomes a static target.,covered,M-073,
+R054,Pawn structure,Attack the square in front of a backward pawn.,covered,M-040 (KeySquares),
+R055,Pawn structure,Exploit the open or half-open file beside a backward pawn.,covered,"M-040, M-059, M-074",
+R056,Pawn structure,Judge doubled pawns by the files and squares they control.,covered,M-057,
+R057,Pawn structure,Fix enemy pawns on squares your pieces can attack.,candidate,"M-043, BlockedPawns","Enemy blocked (fixed) pawns attacked by own pieces, especially on the color of own bishop. BlockedPawns is used only by E-054, E-056, O-034"
+R058,Weak squares,Occupy a weak square with a piece that cannot be chased by pawns.,covered,"M-041, M-030",
+R059,Statics vs. dynamics,"When you have a static advantage, restrain the opponent’s dynamic play.",not_evaluable,,Strategy
+R060,Statics vs. dynamics,"When you have a temporary advantage, act before it disappears.",partial,"M-053, M-052",Temporary advantages are proxied by development lead and initiative
+R061,Statics vs. dynamics,Use dynamics to compensate for structural defects.,not_evaluable,M-052,Strategy
+R062,Statics vs. dynamics,"If the opponent owns the long-term advantages, seek complications.",not_evaluable,,Strategy
+R063,Statics vs. dynamics,"If you own the long-term advantages, consider favorable simplification.",covered,"M-084, E-042",
+R064,Space,Use a space advantage to improve piece placement and restrict the opponent.,covered,"M-039, M-075, O-028",
+R065,Space,Do not rush just because you have more space.,not_evaluable,,Plan
+R066,Space,"When cramped, exchange pieces.",covered,"M-085, O-030",
+R067,Space,"When cramped, challenge the pawn chain with pawn breaks.",covered,"M-072, O-023, O-024",
+R068,Space,Recognize that space-gaining pawns can leave weak squares behind.,covered,"M-076, O-028",
+R069,Space,Attack an overextended pawn center at its base or with breaks.,covered,"O-023, M-070",
+R070,Space,Operate on the side where you have more room.,candidate,"M-039, M-066",Space or piece concentration per wing (play on the wing where you have room). Space is whole-board only
+R071,Passed pawns,Create a passed pawn when it will distract or tie down enemy pieces.,covered,"M-060, E-011, E-049",
+R072,Passed pawns,"Support a passed pawn with pieces and, when useful, other pawns.",partial,"E-003, M-061, M-062, E-018",Piece support for passers is partial: no rule for own minor pieces near the passer
+R073,Passed pawns,Advance a passed pawn when the advance improves its power without losing it.,covered,"M-060, E-012",
+R074,Passed pawns,Use a dynamic passed pawn as a tactical weapon.,not_evaluable,,Tactical
+R075,Passed pawns,Blockade an enemy passed pawn as early as practical.,covered,M-045,
+R076,Passed pawns,Place the blockader where it is protected and active.,partial,M-045,Refinement: blockader protected and not attackable by pawns (not in M-045)
+R077,Passed pawns,"Do not overvalue a passed pawn that is blockaded, weak, or irrelevant to the main battle.",partial,E-012 (blocked_scale),"Refinement: M-060, M-061, M-062 give no reduction for a blockaded passer, only E-012 does"
+R078,Passed pawns,Create a second weakness or passer when one front is fully blockaded.,not_evaluable,,Plan
+R079,Opening play,Choose openings whose recurring imbalances you understand and enjoy.,not_evaluable,,Opening choice
+R080,Opening play,Learn the plans and structures behind the moves.,not_evaluable,,Study
+R081,Opening play,"When theory ends, evaluate the resulting imbalances immediately.",not_evaluable,,Study
+R082,Opening play,Do not chase opening chaos without understanding the resulting position.,not_evaluable,,Study
+R083,Study,Study master games by pausing to predict plans and moves.,not_evaluable,,Study
+R084,Study,Organize training around identifiable weaknesses.,not_evaluable,,Study
