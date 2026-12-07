@@ -1,0 +1,303 @@
+  "proposal_triage": [
+    {
+      "proposal": "Flank opening transposition recognition",
+      "group": "opening",
+      "decision": "rejected",
+      "target_rule": null,
+      "reason": "Depends on move history and opening theory, not on the position. The opening book rule covers it."
+    },
+    {
+      "proposal": "Temporary piece sacrifice for initiative",
+      "group": "opening",
+      "decision": "rejected",
+      "target_rule": null,
+      "reason": "Whether a sacrifice pays is a search question. Gambit compensation by development and Tempo and initiative cover the static part."
+    },
+    {
+      "proposal": "Prophylactic waiting move in closed openings",
+      "group": "opening",
+      "decision": "merged",
+      "target_rule": "Avoid unnecessary edge pawn moves",
+      "reason": "Turned into a waiver of the edge-pawn penalty for prophylactic h3, h6, a3, and a6 moves."
+    },
+    {
+      "proposal": "Closing the center with a pawn wedge",
+      "group": "opening",
+      "decision": "accepted",
+      "target_rule": "Closing the center with a pawn wedge",
+      "reason": "New pattern rule: a protected, blocked wedge pawn that locks the center."
+    },
+    {
+      "proposal": "Bishop exchange on c3 or f6 for structural damage",
+      "group": "opening",
+      "decision": "rejected",
+      "target_rule": null,
+      "reason": "The doubled-pawn penalties already reward the exchanger, because the evaluation is white minus black."
+    },
+    {
+      "proposal": "Early queen centralization via intermediate check",
+      "group": "opening",
+      "decision": "merged",
+      "target_rule": "Avoid early queen sorties",
+      "reason": "Turned into a waiver of the early-sortie penalty for safe checks."
+    },
+    {
+      "proposal": "Symmetrical center resolution evaluation",
+      "group": "opening",
+      "decision": "rejected",
+      "target_rule": null,
+      "reason": "No scoring signal beyond the existing pawn-structure terms, and too vague to define."
+    },
+    {
+      "proposal": "Premature piece exchange penalty",
+      "group": "opening",
+      "decision": "rejected",
+      "target_rule": null,
+      "reason": "Avoid trades when cramped already penalizes the side with more space for trading."
+    },
+    {
+      "proposal": "Flank pawn storm against stalled center",
+      "group": "opening",
+      "decision": "merged",
+      "target_rule": "Opposite-side castling pawn storm bonus",
+      "reason": "Added a locked-center trigger to the storm rule."
+    },
+    {
+      "proposal": "King on opposite-side castling pawn storm path penalty",
+      "group": "middlegame",
+      "decision": "merged",
+      "target_rule": "Opposite-side castling pawn storm bonus",
+      "reason": "The penalty is the storm bonus seen from the defender, so it would double count. Only the blockading-piece refinement was kept."
+    },
+    {
+      "proposal": "King safety evaluation scaled by queen presence",
+      "group": "middlegame",
+      "decision": "merged",
+      "target_rule": "Attack potential scales with attacker count",
+      "reason": "Added a queen-count scale."
+    },
+    {
+      "proposal": "Fianchetto hole exploitation bonus",
+      "group": "middlegame",
+      "decision": "merged",
+      "target_rule": "Weak squares around own king penalty",
+      "reason": "Added a term for enemy pieces that occupy weak squares near the king."
+    },
+    {
+      "proposal": "Castled king rook battery break bonus",
+      "group": "middlegame",
+      "decision": "merged",
+      "target_rule": "Pressure on king shield pawn bonus",
+      "reason": "Added battery attackers aimed at the h-pawn."
+    },
+    {
+      "proposal": "Outpost pawn support from rank 4/5 bonus",
+      "group": "middlegame",
+      "decision": "merged",
+      "target_rule": "Knight outpost bonus",
+      "reason": "Added a double-support term."
+    },
+    {
+      "proposal": "Outpost occupied by opponent minor piece penalty",
+      "group": "middlegame",
+      "decision": "rejected",
+      "target_rule": null,
+      "reason": "Symmetric to the outpost and weak-square bonuses, which already apply to the opponent."
+    },
+    {
+      "proposal": "Rook on semi-open file targeting weak pawn bonus",
+      "group": "middlegame",
+      "decision": "rejected",
+      "target_rule": null,
+      "reason": "Covered by Rook on semi-open file bonus (attacked pawn term) and Pressure on weak pawn bonus."
+    },
+    {
+      "proposal": "Bishops of same color complex redundancy penalty",
+      "group": "middlegame",
+      "decision": "rejected",
+      "target_rule": null,
+      "reason": "Covered by Bad bishop penalty."
+    },
+    {
+      "proposal": "Rook behind enemy pawn wave penalty",
+      "group": "middlegame",
+      "decision": "rejected",
+      "target_rule": null,
+      "reason": "Contradicts the principle that a rook behind its pawns supports their advance, and the existing rook-behind-passed-pawn rules. Also vague."
+    },
+    {
+      "proposal": "Center pawn tension resolution preference",
+      "group": "middlegame",
+      "decision": "rejected",
+      "target_rule": null,
+      "reason": "Covered by the lever timing rules. Which resolution is better needs search."
+    },
+    {
+      "proposal": "Karlsbad structure minority attack bonus",
+      "group": "middlegame",
+      "decision": "merged",
+      "target_rule": "Minority attack bonus",
+      "reason": "Added a Karlsbad variant with the isolated or backward c-pawn target."
+    },
+    {
+      "proposal": "Maroczy Bind central containment bonus",
+      "group": "middlegame",
+      "decision": "accepted",
+      "target_rule": "Maroczy Bind central containment bonus",
+      "reason": "New pattern rule for the c4 and e4 bind against a d6 pawn."
+    },
+    {
+      "proposal": "Pawn chain apex attack penalty",
+      "group": "middlegame",
+      "decision": "rejected",
+      "target_rule": null,
+      "reason": "Attack on base of pawn chain already scores only base attacks, so attacks on the apex earn no credit."
+    },
+    {
+      "proposal": "Passed pawn blockade by knight bonus",
+      "group": "middlegame",
+      "decision": "rejected",
+      "target_rule": null,
+      "reason": "Blockade of passed pawn bonus already weights knights highest."
+    },
+    {
+      "proposal": "Over-extended pawn weakness penalty",
+      "group": "middlegame",
+      "decision": "rejected",
+      "target_rule": null,
+      "reason": "Covered by Pressure on weak pawn bonus, Holes created by pawn advance penalty, and the opening overextension term."
+    },
+    {
+      "proposal": "Unprotected piece targeted by enemy queen penalty",
+      "group": "middlegame",
+      "decision": "accepted",
+      "target_rule": "Unprotected piece targeted by enemy queen penalty",
+      "reason": "New rule, limited to x-ray alignments. Direct attacks on loose pieces are scored by Loose pieces penalty and found by QSearch."
+    },
+    {
+      "proposal": "Desperado piece tactic potential",
+      "group": "middlegame",
+      "decision": "rejected",
+      "target_rule": null,
+      "reason": "A capture sequence that QSearch handles. Trapped piece penalty covers the static part."
+    },
+    {
+      "proposal": "Fianchettoed bishop trade penalty when king castled on that wing",
+      "group": "middlegame",
+      "decision": "rejected",
+      "target_rule": null,
+      "reason": "Same as Fianchetto bishop retention."
+    },
+    {
+      "proposal": "Queen and knight battery attacking synergy",
+      "group": "middlegame",
+      "decision": "rejected",
+      "target_rule": null,
+      "reason": "Covered by king zone attack units, which weight queen and knight attackers, and by Piece coordination bonus."
+    },
+    {
+      "proposal": "Rook pair on open central files bonus",
+      "group": "middlegame",
+      "decision": "rejected",
+      "target_rule": null,
+      "reason": "Each rook already earns the open-file bonus, so two rooks on open central files are scored twice."
+    },
+    {
+      "proposal": "Space advantage scaling with minor pieces",
+      "group": "middlegame",
+      "decision": "merged",
+      "target_rule": "Space advantage bonus",
+      "reason": "Added a minor-piece scale."
+    },
+    {
+      "proposal": "Over-loaded defender penalty",
+      "group": "middlegame",
+      "decision": "accepted",
+      "target_rule": "Over-loaded defender penalty",
+      "reason": "New tactical-vulnerability rule that needs an aggregate overloaded-defender query."
+    },
+    {
+      "proposal": "Vancura position recognition",
+      "group": "endgame",
+      "decision": "accepted",
+      "target_rule": "Vancura position recognition",
+      "reason": "New pattern detector. The exact squares need verification against Fine."
+    },
+    {
+      "proposal": "Side-check defense in rook endgames",
+      "group": "endgame",
+      "decision": "merged",
+      "target_rule": "Rook and pawn vs rook defensive cut-off distance",
+      "reason": "Became the side-check term of the cut-off distance rule."
+    },
+    {
+      "proposal": "Corresponding squares mapping",
+      "group": "endgame",
+      "decision": "rejected",
+      "target_rule": null,
+      "reason": "Needs a table per pawn structure or a bitbase. Search finds these positions, and no general static rule is feasible."
+    },
+    {
+      "proposal": "Knight blockading multiple pawns",
+      "group": "endgame",
+      "decision": "accepted",
+      "target_rule": "Knight blockading multiple pawns",
+      "reason": "New rule based on a knight on a square no enemy pawn can attack."
+    },
+    {
+      "proposal": "Queen vs rook third-rank defense",
+      "group": "endgame",
+      "decision": "rejected",
+      "target_rule": null,
+      "reason": "Rare, and usually a win with best play. A tablebase or search handles it better than a static rule."
+    },
+    {
+      "proposal": "Underpromotion to rook or bishop detection",
+      "group": "endgame",
+      "decision": "rejected",
+      "target_rule": null,
+      "reason": "A move-generation and search concern, not an evaluation term. Stalemate danger awareness covers the static part."
+    },
+    {
+      "proposal": "Rook and pawn vs rook defensive cut-off distance",
+      "group": "endgame",
+      "decision": "accepted",
+      "target_rule": "Rook and pawn vs rook defensive cut-off distance",
+      "reason": "New rule for the defending rook placement."
+    },
+    {
+      "proposal": "Bishop fortress with locked pawns",
+      "group": "endgame",
+      "decision": "accepted",
+      "target_rule": "Bishop fortress with locked pawns",
+      "reason": "New pattern detector based on blocked pawns on the bishop color. Proxy: verify with test positions."
+    },
+    {
+      "proposal": "Long-range rook checks from behind",
+      "group": "endgame",
+      "decision": "merged",
+      "target_rule": "Rook behind passed pawn bonus",
+      "reason": "Added a distance-behind term."
+    },
+    {
+      "proposal": "Advanced king triangulation and zig-zag",
+      "group": "endgame",
+      "decision": "merged",
+      "target_rule": "Triangulation to lose a tempo",
+      "reason": "Extended the maneuver search to rectangular and zig-zag routes."
+    },
+    {
+      "proposal": "Passed pawn shouldering obstruction",
+      "group": "endgame",
+      "decision": "accepted",
+      "target_rule": "Passed pawn shouldering obstruction",
+      "reason": "New king-activity rule."
+    },
+    {
+      "proposal": "Shared color complex pawn vulnerability",
+      "group": "endgame",
+      "decision": "accepted",
+      "target_rule": "Shared color complex pawn vulnerability",
+      "reason": "Endgame variant of Bad bishop penalty with a fixed-pawn term."
+    }
+  ],
