@@ -533,7 +533,7 @@ namespace Heuristics
             ("8/2p1p3/3k4/1P3P2/4K3/8/8/8 w - - 0 1", 0),            // kings not in opposition (e4 vs d6)
         };
 
-        // ---- E010_ZugzwangPotentialBonus (E-010.cs)
+        // ---- E010_ZugzwangPotentialBonus (E-010.cs)  -- Modified FENs
         private static readonly int[] E010_ZugzwangPotentialBonus_ZUGZWANG_BONUS_TABLE = { 40, 26, 14 }; // bonus in centipawns indexed by opponent safe move count (0..2)
 
         public static int Eval_E010_ZugzwangPotentialBonus(IBoardQuery board, bool isBlack)
@@ -582,10 +582,10 @@ namespace Heuristics
 
         public static readonly (string Fen, int ExpectedSign)[] Tests_E010_ZugzwangPotentialBonus =
         {
-            ("7k/6pp/4K1PP/8/8/8/8/8 b - - 0 1", +1),     // Black to move with only Kh8-g8 (1 safe move)
-            ("8/8/8/8/8/4k1pp/6PP/7K w - - 0 1", -1),     // mirror: White to move with only Kh1-g1 (1 safe move)
-            ("7k/6pp/4K1PP/8/8/8/8/8 w - - 0 1", 0),      // White to move; Black not to move and White has many safe moves
-            ("4k3/8/8/8/8/8/4P3/4K3 b - - 0 1", 0),       // Black to move with 8 safe king moves
+            ("7k/8/4KPP1/8/8/8/8/8 b - - 0 1", +1),         // Black to move with only Kh8-g8 (1 safe move; g7 and h7 attacked by Pf6 and Pg6)
+            ("8/8/8/8/8/4kpp1/8/7K w - - 0 1", -1),         // mirror: White to move with only Kh1-g1 (1 safe move; g2 and h2 attacked by pf3 and pg3)
+            ("7k/8/4KPP1/8/8/8/8/8 w - - 0 1", 0),          // White to move; Black not to move and White has many safe moves
+            ("4k3/8/8/8/8/8/4P3/4K3 b - - 0 1", 0),         // Black to move with 5 safe king moves
         };
 
         // ---- E011_OutsidePassedPawnBonus (E-011.cs)
@@ -8118,7 +8118,7 @@ namespace Heuristics
             ("2q3k1/5ppp/8/8/8/8/5PPP/2Q3K1 w - - 0 1", 0),     // neither side attacks the enemy king zone
         };
 
-        // ---- M087_TwoMinorsVersusRookAndPawnImbalance (M-087.cs)
+        // ---- M087_TwoMinorsVersusRookAndPawnImbalance (M-087.cs) -- Modified FENs
         public static int Eval_M087_TwoMinorsVersusRookAndPawnImbalance(IBoardQuery board, bool isBlack)
         {
             const int MINOR_DIFF_REQUIRED = 2;       // side must have 2 more minor pieces than the opponent
@@ -8168,8 +8168,9 @@ namespace Heuristics
         {
             ("4k3/5p1p/4p3/3r4/3BN3/8/5P1P/4K3 w - - 0 1", +1),         // open position, active white minors vs rook+pawn
             ("4k3/5p1p/8/3bn3/3R4/4P3/5P1P/4K3 w - - 0 1", -1),         // mirror: open position, active black minors vs rook+pawn
-            ("3rk3/pppppppp/8/8/8/3P4/PPP1PPPP/1NB1K3 w - - 0 1", -1),  // pawn-heavy position with cramped white minors favors rook+pawn
+            ("3rk3/pppppppp/8/8/8/8/PP1PPPPP/1NB1K3 w - - 0 1", -1),    // pawn-heavy position (7 vs 8 pawns) with cramped white minors favors rook+pawn
             ("2brkn2/pppppppp/8/8/8/8/PPPPPPPP/2BRKN2 w - - 0 1", 0),   // balanced material, no imbalance
+
         };
 
         // ---- M088_PressureOnKingShieldPawnBonus (M-088.cs)
@@ -8872,7 +8873,7 @@ namespace Heuristics
             ("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", 0),       // starting position: queens on d1 and d8
         };
 
-        // ---- O008_AvoidGrabbingPawnsAtExpenseOfDevelopment (O-008.cs)
+        // ---- O008_AvoidGrabbingPawnsAtExpenseOfDevelopment (O-008.cs)  -- Modified FENs
         public static int Eval_O008_AvoidGrabbingPawnsAtExpenseOfDevelopment(IBoardQuery board, bool isBlack)
         {
             const int PAWN_GRAB_PENALTY = 45;     // centipawns penalized for grabbing a pawn while undeveloped
@@ -8905,10 +8906,8 @@ namespace Heuristics
 
         public static readonly (string Fen, int ExpectedSign)[] Tests_O008_AvoidGrabbingPawnsAtExpenseOfDevelopment =
         {
-            //first fen should be "rnb1kbnr/pppp1ppp/4p3/8/4q3/5N2/PPPPBPPP/RNBQK2R b KQkq - 1 4"
-            ("rnb1kbnr/pppp1ppp/4p3/8/4q3/5N2/PPPPBPPP/RN1QK2R b KQkq - 1 4", +1), // Black grabbed e4 pawn with Q, deficit 2 (0 vs 2)
-            //second one should be "rnbqk2r/ppppbppp/5n2/4Q3/8/4P3/PPPP1PPP/RNB1KBNR b KQkq - 2 5"
-            ("rn1qk2r/ppppbppp/5n2/4Q3/8/4P3/PPPP1PPP/RNB1KBNR b KQkq - 2 5", -1), // mirror: White grabbed e5 pawn with Q, deficit 2 (0 vs 2)
+            ("rnb1kbnr/pppp1ppp/4p3/8/4q3/5N2/PPPPBPPP/RNBQK2R b KQkq - 1 4", +1), // Black grabbed e4 pawn with Q, deficit 2 (0 vs 2)
+            ("rnbqk2r/ppppbppp/5n2/4Q3/8/4P3/PPPP1PPP/RNB1KBNR b KQkq - 2 5", -1), // mirror: White grabbed e5 pawn with Q, deficit 2 (0 vs 2)
             ("rnb1kbnr/pppp1ppp/4p3/8/4q3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 4", 0), // Black grabbed e4 pawn with Q, deficit only 1 (0 vs 1)
             ("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", 0),       // starting position: equal material, queens home
         };
